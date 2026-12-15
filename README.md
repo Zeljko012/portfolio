@@ -43,3 +43,12 @@ Za proveru kontakt forme lokalno: kopiraj `.env.example` u `.env` i upiši `RESE
    - Kad potvrdiš domen u Resend-u, dodaj i `RESEND_FROM` = `Portfolio <kontakt@tvojdomen.com>`.
 4. **Domen.** Ako kupiš domen (npr. `zeljkoprovic.com`): Vercel → Settings → Domains → Add → upiši domen i kod registra domena podesi DNS zapise koje Vercel pokaže (A zapis `76.76.21.21` za koren i CNAME `cname.vercel-dns.com` za `www`).
 5. **Posle domena.** U `astro.config.mjs` zameni `https://zeljkoprovic.vercel.app` pravim domenom (ili na Vercel-u dodaj promenljivu `SITE_URL`), isto i u `public/robots.txt`, pa push. Bez toga kanonski linkovi i sitemap pokazuju na Vercel adresu.
+
+## Pregled na GitHub Pages
+
+Statička verzija za deljenje: https://zeljko012.github.io/portfolio/ (kontakt forma tu ne šalje poruke; radi tek na Vercel-u).
+Posle izmena ponovo objavi pregled iz Git Bash-a:
+
+```bash
+bash deploy-pages.sh
+```
