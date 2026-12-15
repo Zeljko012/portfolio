@@ -1,3 +1,4 @@
+import { withBase } from './lib/base';
 // Kontakt podaci i linkovi na jednom mestu.
 export const site = {
   name: 'Željko Prović',
@@ -11,6 +12,6 @@ export const site = {
   agent: 'https://hfd7s9hdkjct.run.agentplace.io',
   juta: 'https://jutasvet.com',
   lumora: 'https://www.homedecorlumora.com',
-  certPdf: '/docs/Agent_Games_Certificate_AG-MS-055_Zeljko_Provic.pdf',
-  letterPdf: '/docs/Agent_Games_Recommendation_AG-MS-055_Zeljko_Provic.pdf',
+  certPdf: withBase('/docs/Agent_Games_Certificate_AG-MS-055_Zeljko_Provic.pdf'),
+  letterPdf: withBase('/docs/Agent_Games_Recommendation_AG-MS-055_Zeljko_Provic.pdf'),
 };

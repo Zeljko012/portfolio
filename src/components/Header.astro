@@ -1,4 +1,5 @@
 ---
+import { withBase } from '../lib/base';
 import type { Dict } from '../i18n/sr';
 interface Props { t: Dict }
 const { t } = Astro.props;
@@ -14,7 +15,7 @@ const links = [
 </a>
 <header class="site-header sticky top-0 z-40 border-b border-rule bg-paper/95">
   <div class="wrap flex h-16 items-center justify-between gap-6">
-    <a href={t.path} class="name font-display text-[1.15rem] font-[650] tracking-[-0.01em] text-carbon no-underline" style="font-stretch:112%">
+    <a href={withBase(t.path)} class="name font-display text-[1.15rem] font-[650] tracking-[-0.01em] text-carbon no-underline" style="font-stretch:112%">
       Željko Prović
     </a>
 
@@ -31,11 +32,11 @@ const links = [
         {t.lang === 'sr' ? (
           <>
             <span class="bg-ink px-2.5 py-1.5 text-white" aria-current="true">SR</span>
-            <a href="/en/" hreflang="en" lang="en" class="px-2.5 py-1.5 text-ink no-underline hover:bg-ink-soft" aria-label={t.nav.langSwitch}>EN</a>
+            <a href={withBase('/en/')} hreflang="en" lang="en" class="px-2.5 py-1.5 text-ink no-underline hover:bg-ink-soft" aria-label={t.nav.langSwitch}>EN</a>
           </>
         ) : (
           <>
-            <a href="/" hreflang="sr" lang="sr" class="px-2.5 py-1.5 text-ink no-underline hover:bg-ink-soft" aria-label={t.nav.langSwitch}>SR</a>
+            <a href={withBase('/')} hreflang="sr" lang="sr" class="px-2.5 py-1.5 text-ink no-underline hover:bg-ink-soft" aria-label={t.nav.langSwitch}>SR</a>
             <span class="bg-ink px-2.5 py-1.5 text-white" aria-current="true">EN</span>
           </>
         )}

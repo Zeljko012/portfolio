@@ -1,4 +1,5 @@
 ---
+import { withBase } from '../lib/base';
 import fs from 'node:fs';
 import path from 'node:path';
 import type { Dict } from '../i18n/sr';
@@ -13,7 +14,7 @@ const hasPhoto = fs.existsSync(path.join(process.cwd(), 'public/img/zeljko.jpg')
     <div class="md:col-span-4">
       <div class="portrait relative mx-auto w-[15rem] md:mx-0 md:w-full md:max-w-[20rem]">
         {hasPhoto ? (
-          <img src="/img/zeljko.jpg" alt={a.photoAlt} width="640" height="640" loading="lazy" class="aspect-square w-full rounded-full border border-ink object-cover p-2" />
+          <img src={withBase('/img/zeljko.jpg')} alt={a.photoAlt} width="640" height="640" loading="lazy" class="aspect-square w-full rounded-full border border-ink object-cover p-2" />
         ) : (
           <svg viewBox="0 0 200 200" class="block w-full" role="img" aria-label={a.photoAlt}>
             <circle class="draw-path" pathLength="1" cx="100" cy="100" r="92" fill="none" stroke="#1d4f91" stroke-width="1" />

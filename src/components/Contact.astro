@@ -1,4 +1,5 @@
 ---
+import { withBase } from '../lib/base';
 import type { Dict } from '../i18n/sr';
 import { site } from '../site';
 interface Props { t: Dict }
@@ -19,7 +20,7 @@ const direct = [
       <h2 id="contact-title" class="h-section rise">{c.title}</h2>
       <p class="rise mt-5 max-w-[32rem] text-[1.15rem] text-graphite" style="--d:.1s">{c.lead}</p>
 
-      <form class="form rise mt-10 border border-carbon bg-paper" style="--d:.2s" method="post" action="/api/contact" novalidate data-contact
+      <form class="form rise mt-10 border border-carbon bg-paper" style="--d:.2s" method="post" action={withBase('/api/contact')} novalidate data-contact
         data-msg-ok={c.success} data-msg-err={c.errorGeneric} data-msg-rate={c.errorRate} data-msg-fields={c.errorFields} data-msg-sending={c.sending}>
         <input type="hidden" name="lang" value={t.lang} />
         <div class="grid sm:grid-cols-2">
