@@ -1,0 +1,95 @@
+---
+import '@fontsource-variable/archivo/wdth.css';
+import '@fontsource-variable/source-sans-3/wght.css';
+import '../styles/global.css';
+import type { Dict } from '../i18n/sr';
+import { site } from '../site';
+
+interface Props { t: Dict }
+const { t } = Astro.props;
+
+const base = Astro.site ?? new URL('https://zeljkoprovic.vercel.app');
+const canonical = new URL(t.path, base).href;
+const srUrl = new URL('/', base).href;
+const enUrl = new URL('/en/', base).href;
+const ogImage = new URL(t.lang === 'sr' ? '/og.png' : '/og-en.png', base).href;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Person',
+      '@id': `${srUrl}#person`,
+      name: site.name,
+      jobTitle: t.lang === 'sr' ? 'Izrada AI asistenata i sajtova' : 'AI assistants and websites developer',
+      email: `mailto:${site.email}`,
+      telephone: '+381616459336',
+      url: srUrl,
+      address: { '@type': 'PostalAddress', addressLocality: 'Požarevac', addressCountry: 'RS' },
+      sameAs: [site.github, site.linkedin],
+    },
+    {
+      '@type': 'ProfessionalService',
+      name: `${site.name}, ${t.lang === 'sr' ? 'AI asistenti i sajtovi' : 'AI assistants and websites'}`,
+      url: canonical,
+      description: t.meta.description,
+      founder: { '@id': `${srUrl}#person` },
+      email: site.email,
+      telephone: '+381616459336',
+      areaServed: ['RS', 'Worldwide'],
+      address: { '@type': 'PostalAddress', addressLocality: 'Požarevac', addressCountry: 'RS' },
+    },
+  ],
+};
+---
+<!doctype html>
+<html lang={t.lang === 'sr' ? 'sr-Latn' : 'en'}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{t.meta.title}</title>
+    <meta name="description" content={t.meta.description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="alternate" hreflang="sr" href={srUrl} />
+    <link rel="alternate" hreflang="en" href={enUrl} />
+    <link rel="alternate" hreflang="x-default" href={srUrl} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="theme-color" content="#fbfbf8" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={t.meta.title} />
+    <meta property="og:description" content={t.meta.description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content={t.locale} />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+    <script is:inline>document.documentElement.classList.add('js');</script>
+  </head>
+  <body>
+    <slot />
+    <script>
+      // One observer drives every drawn line and rise on the page.
+      const els = document.querySelectorAll<HTMLElement>('[data-inview]');
+      if (!('IntersectionObserver' in window)) {
+        els.forEach((el) => el.classList.add('in'));
+      } else {
+        const io = new IntersectionObserver(
+          (entries) => {
+            for (const e of entries) {
+              if (e.isIntersecting) {
+                e.target.classList.add('in');
+                io.unobserve(e.target);
+              }
+            }
+          },
+          { rootMargin: '0px 0px -12% 0px', threshold: 0.12 },
+        );
+        els.forEach((el) => io.observe(el));
+      }
+    </script>
+  </body>
+</html>

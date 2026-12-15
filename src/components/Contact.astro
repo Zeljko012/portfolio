@@ -1,0 +1,133 @@
+---
+import type { Dict } from '../i18n/sr';
+import { site } from '../site';
+interface Props { t: Dict }
+const { t } = Astro.props;
+const c = t.contact;
+const direct = [
+  { label: c.email, value: site.email, href: `mailto:${site.email}` },
+  { label: c.phone, value: site.phoneDisplay, href: site.phoneHref },
+  { label: c.viber, value: site.phoneDisplay, href: site.viber },
+  { label: c.whatsapp, value: site.phoneDisplay, href: site.whatsapp, ext: true },
+  { label: 'LinkedIn', value: 'linkedin.com/in/željko-prović', href: site.linkedin, ext: true },
+  { label: 'GitHub', value: 'github.com/Zeljko012', href: site.github, ext: true },
+];
+---
+<section id="kontakt" class="bg-paper-2/60" aria-labelledby="contact-title" data-inview>
+  <div class="wrap grid gap-14 py-20 md:py-28 lg:grid-cols-12">
+    <div class="lg:col-span-7">
+      <h2 id="contact-title" class="h-section rise">{c.title}</h2>
+      <p class="rise mt-5 max-w-[32rem] text-[1.15rem] text-graphite" style="--d:.1s">{c.lead}</p>
+
+      <form class="form rise mt-10 border border-carbon bg-paper" style="--d:.2s" method="post" action="/api/contact" novalidate data-contact
+        data-msg-ok={c.success} data-msg-err={c.errorGeneric} data-msg-rate={c.errorRate} data-msg-fields={c.errorFields} data-msg-sending={c.sending}>
+        <input type="hidden" name="lang" value={t.lang} />
+        <div class="grid sm:grid-cols-2">
+          <label class="field border-b border-carbon sm:border-r">
+            <span class="tb text-graphite">{c.name}</span>
+            <input name="name" type="text" autocomplete="name" required maxlength="120" />
+          </label>
+          <label class="field border-b border-carbon">
+            <span class="tb text-graphite">{c.reach}</span>
+            <input name="reach" type="text" autocomplete="email" inputmode="email" required maxlength="160" />
+          </label>
+        </div>
+        <label class="field">
+          <span class="tb text-graphite">{c.message}</span>
+          <textarea name="message" rows="5" required maxlength="4000" placeholder={c.messagePh}></textarea>
+        </label>
+        <div class="hp" aria-hidden="true">
+          <label>{c.honeypot}<input type="text" name="company" tabindex="-1" autocomplete="off" /></label>
+        </div>
+        <div class="flex flex-col gap-4 border-t border-carbon p-4 sm:flex-row sm:items-center sm:justify-between sm:p-5">
+          <p class="status text-[0.98rem]" role="status" aria-live="polite" data-status></p>
+          <button type="submit" class="btn btn-primary shrink-0" data-submit>
+            <span data-label>{c.send}</span>
+            <svg width="18" height="12" viewBox="0 0 18 12" aria-hidden="true"><path d="M0 6h16M11 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+          </button>
+        </div>
+      </form>
+    </div>
+
+    <div class="lg:col-span-5 lg:pt-3">
+      <h3 class="tb text-graphite">{c.direct}</h3>
+      <ul class="mt-4 border-t border-carbon">
+        {direct.map((d, i) => (
+          <li class="rise border-b border-rule" style={`--d:${0.15 + i * 0.06}s`}>
+            <a href={d.href} {...(d.ext ? { target: '_blank', rel: 'noopener' } : {})} class="row group flex items-center justify-between gap-4 py-4 no-underline">
+              <span>
+                <span class="tb block text-graphite">{d.label}</span>
+                <span class="mt-1 block font-display text-[1.12rem] font-[600] text-carbon group-hover:text-ink">{d.value}</span>
+              </span>
+              <svg class="shrink-0 text-ink transition-transform duration-500 group-hover:translate-x-1" width="18" height="12" viewBox="0 0 18 12" aria-hidden="true"><path d="M0 6h16M11 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  .field { display: block; padding: 0.9rem 1rem 0.6rem; transition: background-color 0.3s; }
+  .field:focus-within { background: var(--color-ink-soft); }
+  .field:focus-within .tb { color: var(--color-ink); }
+  .field input, .field textarea {
+    display: block; width: 100%; margin-top: 0.35rem; padding: 0.2rem 0 0.35rem;
+    background: transparent; border: 0; outline: none; font-size: 1.1rem; color: var(--color-carbon); resize: vertical;
+  }
+  .field textarea::placeholder { color: #5c6676; }
+  .field:has(:focus-visible) { outline: 2px solid var(--color-ink); outline-offset: -2px; }
+  .field[data-invalid] .tb { color: #a3261b; }
+  .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+  .status[data-kind="ok"] { color: #1f6b3a; font-weight: 600; }
+  .status[data-kind="err"] { color: #a3261b; }
+  .btn[disabled] { opacity: 0.6; cursor: progress; }
+</style>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('[data-contact]');
+  if (form) {
+    const status = form.querySelector<HTMLElement>('[data-status]')!;
+    const btn = form.querySelector<HTMLButtonElement>('[data-submit]')!;
+    const label = form.querySelector<HTMLElement>('[data-label]')!;
+    const idle = label.textContent;
+    const say = (kind: 'ok' | 'err' | '', msg: string) => { status.dataset.kind = kind; status.textContent = msg; };
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const fd = new FormData(form);
+      const required = ['name', 'reach', 'message'];
+      let bad = false;
+      for (const n of required) {
+        const el = form.elements.namedItem(n) as HTMLInputElement;
+        const empty = !String(fd.get(n) ?? '').trim();
+        el.closest('.field')?.toggleAttribute('data-invalid', empty);
+        if (empty) bad = true;
+      }
+      if (bad) { say('err', form.dataset.msgFields!); return; }
+
+      btn.disabled = true;
+      label.textContent = form.dataset.msgSending!;
+      say('', '');
+      try {
+        const res = await fetch(form.action, { method: 'POST', body: fd, headers: { Accept: 'application/json' } });
+        if (res.ok) {
+          form.reset();
+          say('ok', form.dataset.msgOk!);
+        } else if (res.status === 429) {
+          say('err', form.dataset.msgRate!);
+        } else if (res.status === 400) {
+          say('err', form.dataset.msgFields!);
+        } else {
+          say('err', form.dataset.msgErr!);
+        }
+      } catch {
+        say('err', form.dataset.msgErr!);
+      } finally {
+        btn.disabled = false;
+        label.textContent = idle;
+      }
+    });
+  }
+</script>
