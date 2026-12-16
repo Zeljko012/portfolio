@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://zeljkoprovic.vercel.app/sitemap-index.xml
