@@ -1,164 +1,90 @@
 @import "tailwindcss";
 
-@theme {
-  --color-paper: #fbfbf8;
-  --color-paper-2: #f3f4f1;
-  --color-ink: #1d4f91;
-  --color-ink-deep: #163d70;
-  --color-ink-soft: #e8eef6;
-  --color-carbon: #0f1b2d;
-  --color-graphite: #4a5568;
-  --color-rule: #d9dee6;
+/* Switzer (Fontshare, ITF Free Font License), self-hosted. */
+@font-face { font-family: "Switzer"; src: url("../assets/fonts/switzer-400.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Switzer"; src: url("../assets/fonts/switzer-500.woff2") format("woff2"); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: "Switzer"; src: url("../assets/fonts/switzer-600.woff2") format("woff2"); font-weight: 600; font-style: normal; font-display: swap; }
 
-  --font-display: "Archivo Variable", "Arial Narrow", sans-serif;
-  --font-body: "Source Sans 3 Variable", "Segoe UI", sans-serif;
+@theme {
+  --color-bg: #fbfbfc;
+  --color-surface: #ffffff;
+  --color-mist: #f3f3f6;
+  --color-ink: #0e0e12;
+  --color-mute: #5b5b66;
+  --color-faint: #8a8a95;
+  --color-line: rgb(14 14 18 / 0.09);
+  --color-accent: #4a40d4;
+  --color-accent-deep: #3a31b8;
+  --color-accent-soft: #efeefe;
+  --color-lav: #e2e0fb;
+
+  --font-sans: "Switzer", "Instrument Sans", system-ui, sans-serif;
 
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
-  --ease-settle: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-soft: cubic-bezier(0.12, 0.23, 0.5, 1);
 }
 
 @layer base {
   html {
-    background: var(--color-paper);
-    color: var(--color-carbon);
-    font-family: var(--font-body);
-    font-size: 100%;
+    background: var(--color-bg);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
     -webkit-text-size-adjust: 100%;
+    -webkit-font-smoothing: antialiased;
     scroll-behavior: smooth;
     scroll-padding-top: 5rem;
-    text-rendering: optimizeLegibility;
-    scrollbar-color: var(--color-ink) var(--color-paper-2);
+    scrollbar-color: #c9c8d3 var(--color-bg);
   }
-  body {
-    font-size: 1.0625rem;
-    line-height: 1.6;
-    min-height: 100vh;
-  }
-  ::selection {
-    background: var(--color-ink);
-    color: #fff;
-  }
-  h1, h2, h3 {
-    font-family: var(--font-display);
-    text-wrap: balance;
-    color: var(--color-carbon);
-  }
+  body { font-size: 1.0625rem; line-height: 1.55; min-height: 100vh; overflow-x: clip; }
+  ::selection { background: var(--color-accent); color: #fff; }
+  h1, h2, h3 { text-wrap: balance; font-weight: 500; }
   p { text-wrap: pretty; }
   a { text-underline-offset: 0.22em; text-decoration-thickness: 1px; }
-  :focus-visible {
-    outline: 2px solid var(--color-ink);
-    outline-offset: 3px;
-  }
-  input, textarea { caret-color: var(--color-ink); }
+  :focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; border-radius: 6px; }
+  input, textarea { caret-color: var(--color-accent); }
   .tnum { font-variant-numeric: tabular-nums lining-nums; }
 }
 
 @layer components {
-  .wrap {
-    width: 100%;
-    max-width: 78rem;
-    margin-inline: auto;
-    padding-inline: 1.25rem;
-  }
+  .wrap { width: 100%; max-width: 76rem; margin-inline: auto; padding-inline: 1.25rem; }
   @media (min-width: 48rem) { .wrap { padding-inline: 2.5rem; } }
 
-  /* Drafting grid, only inside drawing fields */
-  .grid-paper {
-    background-color: var(--color-paper);
-    background-image:
-      linear-gradient(to right, rgb(29 79 145 / 0.09) 1px, transparent 1px),
-      linear-gradient(to bottom, rgb(29 79 145 / 0.09) 1px, transparent 1px),
-      linear-gradient(to right, rgb(29 79 145 / 0.035) 1px, transparent 1px),
-      linear-gradient(to bottom, rgb(29 79 145 / 0.035) 1px, transparent 1px);
-    background-size: 40px 40px, 40px 40px, 8px 8px, 8px 8px;
-    background-position: -1px -1px;
+  /* Tačkasta pozadina, kao na referenci, u svetloj verziji. */
+  .dotted { position: relative; isolation: isolate; }
+  .dotted::before {
+    content: ""; position: absolute; z-index: -1; inset: 0; max-width: 64rem; margin-inline: auto;
+    background: radial-gradient(circle, rgb(14 14 18 / 0.13) 0.7px, transparent 1.2px) center / 7px 7px;
+    mask-image: radial-gradient(#000 12%, transparent 72%);
+    pointer-events: none;
   }
 
-  /* Title-block lettering: condensed caps */
-  .tb {
-    font-family: var(--font-display);
-    font-stretch: 75%;
-    font-weight: 600;
-    font-size: 0.75rem;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    line-height: 1.2;
-  }
-
-  .h-section {
-    font-size: clamp(2rem, 4.2vw, 3.5rem);
-    font-stretch: 108%;
-    font-weight: 650;
-    line-height: 1.02;
-    letter-spacing: -0.025em;
-  }
+  .h2 { font-size: clamp(2rem, 4.2vw, 3.25rem); line-height: 1.05; letter-spacing: -0.035em; font-weight: 500; }
+  .h2 .soft { display: block; color: var(--color-faint); }
+  .lead { font-size: 1.125rem; line-height: 1.55; color: var(--color-mute); }
 
   .btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.75rem;
-    min-height: 3.5rem;
-    padding: 0.85rem 1.5rem;
-    font-family: var(--font-display);
-    font-weight: 600;
-    font-stretch: 100%;
-    font-size: 1.0625rem;
-    line-height: 1.15;
-    text-decoration: none;
-    border: 1px solid var(--color-ink);
-    transition: background-color 0.35s var(--ease-out-expo), color 0.35s var(--ease-out-expo);
+    display: inline-flex; align-items: center; justify-content: center; gap: 0.55rem;
+    height: 2.9rem; padding-inline: 1.3rem; border-radius: 0.6rem;
+    font-weight: 500; font-size: 0.98rem; text-decoration: none; white-space: nowrap;
+    transition: background-color 0.25s, color 0.25s, border-color 0.25s, transform 0.25s var(--ease-out-expo), box-shadow 0.25s;
   }
-  .btn svg { transition: transform 0.45s var(--ease-out-expo); flex: none; }
-  .btn:hover svg { transform: translateX(4px); }
-  .btn-primary { background: var(--color-ink); color: #fff; }
-  .btn-primary:hover { background: var(--color-ink-deep); }
-  .btn-ghost { background: transparent; color: var(--color-ink); }
-  .btn-ghost:hover { background: var(--color-ink-soft); }
+  .btn:active { transform: scale(0.97); }
+  .btn-dark { background: var(--color-ink); color: #fff; box-shadow: 0 1px 2px rgb(14 14 18 / 0.2), inset 0 1px 0 rgb(255 255 255 / 0.12); }
+  .btn-dark:hover { background: #26262e; }
+  .btn-line { border: 1px solid rgb(14 14 18 / 0.14); background: var(--color-surface); color: var(--color-ink); }
+  .btn-line:hover { border-color: rgb(14 14 18 / 0.3); }
+  .btn .arr { transition: transform 0.35s var(--ease-out-expo); }
+  .btn:hover .arr { transform: translateX(3px); }
 
-  .link {
-    color: var(--color-ink);
-    text-decoration: underline;
-    text-decoration-color: rgb(29 79 145 / 0.35);
-    transition: text-decoration-color 0.3s;
-  }
-  .link:hover { text-decoration-color: var(--color-ink); }
+  .card { background: var(--color-surface); border: 1px solid var(--color-line); border-radius: 1.25rem; }
 }
 
-/* ---------- Motion: lines draw themselves ---------- */
+/* Ulazak sekcija: zamućenje + pomak, samo kad JS radi i korisnik ne traži manje pokreta. */
 @media (prefers-reduced-motion: no-preference) {
-  .js .draw-path {
-    stroke-dasharray: 1;
-    stroke-dashoffset: 1;
-    transition: stroke-dashoffset 1.3s var(--ease-out-expo) var(--d, 0s);
+  html.js [data-reveal] {
+    opacity: 0; filter: blur(6px); transform: translateY(18px);
+    transition: opacity 0.9s var(--ease-soft), filter 0.9s var(--ease-soft), transform 0.9s var(--ease-out-expo);
+    transition-delay: var(--d, 0s);
   }
-  .js .in .draw-path, .js .draw-path.in { stroke-dashoffset: 0; }
-
-  .js .draw-x {
-    transform: scaleX(0);
-    transform-origin: left center;
-    transition: transform 1.1s var(--ease-out-expo) var(--d, 0s);
-  }
-  .js .in .draw-x, .js .draw-x.in { transform: scaleX(1); }
-
-  .js .draw-y {
-    transform: scaleY(0);
-    transform-origin: center top;
-    transition: transform 1.1s var(--ease-out-expo) var(--d, 0s);
-  }
-  .js .in .draw-y { transform: scaleY(1); }
-
-  .js .rise {
-    opacity: 0;
-    transform: translateY(14px);
-    transition: opacity 0.8s var(--ease-out-expo) var(--d, 0s), transform 0.9s var(--ease-out-expo) var(--d, 0s);
-  }
-  .js .in .rise, .js .rise.in { opacity: 1; transform: none; }
-
-  .js .pop {
-    opacity: 0;
-    transform: scale(0.6);
-    transition: opacity 0.4s ease var(--d, 0s), transform 0.7s var(--ease-settle) var(--d, 0s);
-  }
-  .js .in .pop { opacity: 1; transform: none; }
+  html.js [data-reveal].in { opacity: 1; filter: none; transform: none; }
 }

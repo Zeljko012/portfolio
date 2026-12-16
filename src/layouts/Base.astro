@@ -1,7 +1,5 @@
 ---
 import { withBase } from '../lib/base';
-import '@fontsource-variable/archivo/wdth.css';
-import '@fontsource-variable/source-sans-3/wght.css';
 import '../styles/global.css';
 import type { Dict } from '../i18n/sr';
 import { site } from '../site';
@@ -55,7 +53,7 @@ const jsonLd = {
     <link rel="alternate" hreflang="en" href={enUrl} />
     <link rel="alternate" hreflang="x-default" href={srUrl} />
     <link rel="icon" type="image/svg+xml" href={withBase('/favicon.svg')} />
-    <meta name="theme-color" content="#fbfbf8" />
+    <meta name="theme-color" content="#fbfbfc" />
 
     <meta property="og:type" content="website" />
     <meta property="og:title" content={t.meta.title} />
@@ -73,8 +71,8 @@ const jsonLd = {
   <body>
     <slot />
     <script>
-      // One observer drives every drawn line and rise on the page.
-      const els = document.querySelectorAll<HTMLElement>('[data-inview]');
+      // Jedan posmatrač za sve ulaske sekcija ([data-reveal]) i pokretanje animacija ([data-inview]).
+      const els = document.querySelectorAll<HTMLElement>('[data-reveal],[data-inview]');
       if (!('IntersectionObserver' in window)) {
         els.forEach((el) => el.classList.add('in'));
       } else {
@@ -83,11 +81,12 @@ const jsonLd = {
             for (const e of entries) {
               if (e.isIntersecting) {
                 e.target.classList.add('in');
+                e.target.dispatchEvent(new CustomEvent('inview'));
                 io.unobserve(e.target);
               }
             }
           },
-          { rootMargin: '0px 0px -12% 0px', threshold: 0.12 },
+          { rootMargin: '0px 0px -10% 0px', threshold: 0.12 },
         );
         els.forEach((el) => io.observe(el));
       }

@@ -1,153 +1,187 @@
 ---
-import { Image } from 'astro:assets';
 import type { Dict } from '../i18n/sr';
 import { site } from '../site';
+import Devices from './Devices.astro';
 import juta from '../assets/img/juta.png';
+import jutaM from '../assets/img/juta-m.png';
 import lumora from '../assets/img/lumora.png';
+import lumoraM from '../assets/img/lumora-m.png';
+import petzy from '../assets/img/petzy.png';
+import petzyM from '../assets/img/petzy-m.png';
+import farmflow from '../assets/img/farmflow.png';
+import farmflowM from '../assets/img/farmflow-m.png';
 interface Props { t: Dict }
 const { t } = Astro.props;
 const w = t.work;
-const arrow = '<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13L13 3M5.5 3H13v7.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>';
+
+const cards = [
+  { key: 'juta', name: w.juta.name, desc: w.cards.juta, url: site.juta, desk: juta, mob: jutaM, alt: w.juta.alt, tone: 'sand' },
+  { key: 'lumora', name: w.lumora.name, desc: w.cards.lumora, url: site.lumora, desk: lumora, mob: lumoraM, alt: w.lumora.alt, tone: 'stone' },
+  { key: 'admin', name: w.admin.name, desc: w.cards.admin, tone: 'lav' },
+  { key: 'petzy', name: 'Petzy', desc: w.cards.petzy, url: 'https://petzy-nu.vercel.app', desk: petzy, mob: petzyM, alt: w.petzyAlt, tone: 'peach', tag: w.inProgress },
+  { key: 'farmflow', name: 'FarmFlow', desc: w.cards.farmflow, url: 'https://farmflow-mu.vercel.app', desk: farmflow, mob: farmflowM, alt: w.farmflowAlt, tone: 'mist' },
+];
+const arrow = '<svg width="14" height="10" viewBox="0 0 16 12" aria-hidden="true"><path d="M1 6h13M9.5 1.5 14 6l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 ---
-<section id="radovi" class="border-b border-rule" aria-labelledby="work-title">
-  <div class="wrap py-20 md:py-28">
-    <h2 id="work-title" class="h-section" data-inview><span class="rise inline-block">{w.title}</span></h2>
+<section id="radovi" class="pb-24 md:pb-32" aria-labelledby="work-title">
+  <h2 id="work-title" class="sr-only">{w.title}</h2>
 
-    <!-- Juta Svet: screenshot left, text right -->
-    <article class="project mt-14 grid gap-8 lg:grid-cols-12 lg:gap-12" data-inview>
-      <div class="lg:col-span-7">
-        <div class="shot-dim" aria-hidden="true">
-          <span class="line draw-x"></span><span class="cap left-0"></span><span class="cap right-0"></span>
-          <span class="lbl tb">jutasvet.com</span>
-        </div>
-        <a href={site.juta} target="_blank" rel="noopener" class="shot block border border-carbon" aria-label={`${w.visit}: Juta Svet`}>
-          <Image src={juta} alt={w.juta.alt} widths={[640, 960, 1440]} sizes="(min-width: 1024px) 700px, 100vw" class="block h-auto w-full" loading="lazy" />
-        </a>
-      </div>
-      <div class="rise lg:col-span-5" style="--d:.15s">
-        <h3 class="p-title">{w.juta.name}</h3>
-        <p class="kind">{w.juta.kind}</p>
-        <dl class="mt-6 space-y-5">
-          <div><dt class="tb text-graphite">{w.problem}</dt><dd class="mt-1.5">{w.juta.problem}</dd></div>
-          <div>
-            <dt class="tb text-graphite">{w.did}</dt>
-            <dd class="mt-1.5"><ul class="ticks">{w.juta.did.map((x) => <li>{x}</li>)}</ul></dd>
+  <div class="marquee" data-marquee>
+    <ul class="track">
+      {[0, 1].map((copy) => cards.map((c) => (
+        <li class:list={['slide', `tone-${c.tone}`]} aria-hidden={copy === 1 ? 'true' : undefined}>
+          <div class="visual">
+            {c.desk ? (
+              <Devices desk={c.desk} mob={c.mob} alt={copy === 0 ? c.alt! : ''} />
+            ) : (
+              <div class="admin-visual" aria-hidden="true">
+                <div class="aphone">
+                  <div class="abar"><span>Lumora Admin</span></div>
+                  {w.admin.flow.map((f, i) => (
+                    <div class:list={['astep', i === 1 && 'on']}><span class="dot"></span>{f}</div>
+                  ))}
+                </div>
+              </div>
+            )}
           </div>
-          <div><dt class="tb text-graphite">{w.tools}</dt><dd class="mt-1.5">Astro, TypeScript, Vercel, Resend, Supabase</dd></div>
-        </dl>
-        <a class="link mt-6 inline-flex items-center gap-2 font-display font-[600]" href={site.juta} target="_blank" rel="noopener">{w.visit} <Fragment set:html={arrow} /></a>
-      </div>
-    </article>
+          <div class="meta">
+            <h3 class="text-[1.3rem] font-medium tracking-[-0.025em]">{c.name}{c.tag && <span class="tag">{c.tag}</span>}</h3>
+            <p class="mt-1 text-[0.95rem] text-mute">{c.desc}</p>
+            {c.url ? (
+              <a href={c.url} target="_blank" rel="noopener" class="more" tabindex={copy === 1 ? -1 : undefined}>
+                {w.visit} <Fragment set:html={arrow} />
+              </a>
+            ) : (
+              <a href="#admin" class="more" tabindex={copy === 1 ? -1 : undefined}>{w.admin.kind} <Fragment set:html={arrow} /></a>
+            )}
+          </div>
+        </li>
+      )))}
+    </ul>
+    <button type="button" class="pause" data-pause aria-pressed="false" data-l-pause={w.pause} data-l-play={w.play}>
+      <svg class="i-pause" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1.5v9M9 1.5v9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <svg class="i-play" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1.5 10 6l-7 4.5Z" fill="currentColor"/></svg>
+      <span class="sr-only" data-pause-label>{w.pause}</span>
+    </button>
+  </div>
 
-    <!-- Lumora: mirrored -->
-    <article class="project mt-20 grid gap-8 lg:mt-28 lg:grid-cols-12 lg:gap-12" data-inview>
-      <div class="lg:order-2 lg:col-span-7">
-        <div class="shot-dim" aria-hidden="true">
-          <span class="line draw-x"></span><span class="cap left-0"></span><span class="cap right-0"></span>
-          <span class="lbl tb">homedecorlumora.com</span>
-        </div>
-        <a href={site.lumora} target="_blank" rel="noopener" class="shot block border border-carbon" aria-label={`${w.visit}: Lumora`}>
-          <Image src={lumora} alt={w.lumora.alt} widths={[640, 960, 1440]} sizes="(min-width: 1024px) 700px, 100vw" class="block h-auto w-full" loading="lazy" />
-        </a>
-      </div>
-      <div class="rise lg:order-1 lg:col-span-5" style="--d:.15s">
-        <h3 class="p-title">{w.lumora.name}</h3>
-        <p class="kind">{w.lumora.kind}</p>
+  <!-- Detalji projekata -->
+  <div class="wrap mt-24 grid gap-6 md:mt-32 lg:grid-cols-3">
+    {[w.juta, w.lumora].map((p, i) => (
+      <article class="case card" data-reveal style={`--d:${i * 0.08}s`}>
+        <p class="text-[0.9rem] text-faint">{p.kind}</p>
+        <h3 class="mt-1 text-[1.6rem] font-medium tracking-[-0.03em]">{p.name}</h3>
         <dl class="mt-6 space-y-5">
-          <div><dt class="tb text-graphite">{w.problem}</dt><dd class="mt-1.5">{w.lumora.problem}</dd></div>
           <div>
-            <dt class="tb text-graphite">{w.did}</dt>
-            <dd class="mt-1.5"><ul class="ticks">{w.lumora.did.map((x) => <li>{x}</li>)}</ul></dd>
+            <dt class="label">{w.problem}</dt>
+            <dd class="mt-1 text-mute">{p.problem}</dd>
           </div>
           <div>
-            <dt class="tb text-graphite">{w.result}</dt>
-            <dd class="mt-2">
-              <ul class="divide-y divide-rule border-y border-rule">
-                {w.lumora.result.map((r) => (
-                  <li class="flex items-baseline gap-4 py-2.5">
-                    <span class="tnum w-14 shrink-0 font-display text-[1.6rem] font-[650] text-ink" style="font-stretch:90%">{r.value}</span>
-                    <span>{r.label}</span>
-                  </li>
-                ))}
-              </ul>
+            <dt class="label">{w.did}</dt>
+            <dd class="mt-1">
+              <ul class="space-y-2 text-mute">{p.did.map((d) => <li class="li">{d}</li>)}</ul>
             </dd>
           </div>
+          {'result' in p && (
+            <div>
+              <dt class="label">{w.result}</dt>
+              <dd class="mt-3 grid grid-cols-2 gap-3">
+                {p.result.map((r) => (
+                  <div class="rounded-xl bg-mist px-4 py-3">
+                    <span class="tnum block text-[1.9rem] font-medium leading-none tracking-[-0.04em]">{r.value}</span>
+                    <span class="mt-1.5 block text-[0.86rem] leading-snug text-mute">{r.label}</span>
+                  </div>
+                ))}
+              </dd>
+            </div>
+          )}
         </dl>
-        <a class="link mt-6 inline-flex items-center gap-2 font-display font-[600]" href={site.lumora} target="_blank" rel="noopener">{w.visit} <Fragment set:html={arrow} /></a>
-      </div>
-    </article>
+      </article>
+    ))}
 
-    <!-- Lumora Admin: process drawing -->
-    <article class="project mt-20 border border-ink lg:mt-28" data-inview>
-      <div class="grid lg:grid-cols-12">
-        <div class="rise border-b border-ink p-6 sm:p-8 lg:col-span-5 lg:border-r lg:border-b-0">
-          <h3 class="p-title">{w.admin.name}</h3>
-          <p class="kind">{w.admin.kind}</p>
-          <p class="mt-5">{w.admin.lead}</p>
-          <p class="mt-5 text-[0.95rem] text-graphite">
-            <span class="tb mr-2">{w.tools}</span>React 19, TypeScript, Vite, Supabase, IndexedDB, Web Push
-          </p>
-        </div>
-        <div class="grid-paper p-6 sm:p-8 lg:col-span-7">
-          <ol class="track" aria-label={w.admin.kind}>
-            {w.admin.flow.map((s, i) => (
-              <li class="stop" style={`--d:${0.2 + i * 0.18}s`}>
-                <span class="pin pop" style={`--d:${0.2 + i * 0.18}s`}></span>
-                <span class="mt-3 block font-display text-[0.98rem] font-[600] leading-tight">{s}</span>
-              </li>
-            ))}
-            <span class="track-line draw-x" aria-hidden="true" style="--d:.1s"></span>
-          </ol>
-          <ul class="mt-8 flex flex-wrap gap-2">
-            {w.admin.extras.map((x) => <li class="border border-rule bg-paper px-3 py-1.5 text-[0.92rem]">{x}</li>)}
-          </ul>
-          <p class="mt-6 border border-dashed border-ink/50 px-3 py-2.5 text-[0.95rem] text-ink">{w.admin.placeholder}</p>
-        </div>
-      </div>
-    </article>
-
-    <!-- Smaller projects: billing by size -->
-    <div class="mt-16 border-t border-carbon pt-5" data-inview>
-      <h3 class="tb text-graphite">{w.smallTitle}</h3>
-      <ul class="mt-3 flex flex-col gap-x-10 gap-y-2 sm:flex-row">
-        {w.small.map((s) => (
-          <li class="rise">
-            <a href={s.url} target="_blank" rel="noopener" class="small group inline-flex items-baseline gap-3 no-underline">
-              <span class="font-display text-[1.5rem] font-[650] text-carbon group-hover:text-ink" style="font-stretch:108%">{s.name}</span>
-              <span class="text-[0.95rem] text-graphite">{s.note}</span>
-            </a>
-          </li>
-        ))}
+    <article id="admin" class="case card" data-reveal style="--d:.16s">
+      <p class="text-[0.9rem] text-faint">{w.admin.kind}</p>
+      <h3 class="mt-1 text-[1.6rem] font-medium tracking-[-0.03em]">{w.admin.name}</h3>
+      <p class="mt-6 text-mute">{w.admin.lead}</p>
+      <ol class="flow mt-6">
+        {w.admin.flow.map((f) => <li>{f}</li>)}
+      </ol>
+      <ul class="mt-6 flex flex-wrap gap-2">
+        {w.admin.extras.map((x) => <li class="chip">{x}</li>)}
       </ul>
-    </div>
+      <p class="ph mt-6">{w.admin.placeholder}</p>
+    </article>
   </div>
 </section>
 
 <style>
-  .kind { margin-top: 0.6rem; font-family: var(--font-display); font-weight: 550; font-size: 1rem; line-height: 1.35; color: var(--color-ink); }
-  .p-title { font-size: clamp(1.9rem, 3vw, 2.6rem); font-stretch: 110%; font-weight: 680; line-height: 1; letter-spacing: -0.03em; }
-  .ticks li { position: relative; padding-left: 1.25rem; }
-  .ticks li + li { margin-top: 0.5rem; }
-  .ticks li::before { content: ""; position: absolute; left: 0; top: 0.78em; width: 0.6rem; height: 1px; background: var(--color-ink); }
-
-  .shot-dim { position: relative; height: 1.6rem; margin-bottom: 0.6rem; }
-  .shot-dim .line { position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: var(--color-ink); }
-  .shot-dim .cap { position: absolute; top: 0.2rem; bottom: 0.2rem; width: 1px; background: var(--color-ink); }
-  .shot-dim .lbl { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); background: var(--color-paper); padding: 0 0.6rem; color: var(--color-ink); text-transform: none; letter-spacing: 0.02em; font-size: 0.8rem; }
-
-  .shot { overflow: hidden; aspect-ratio: 16 / 10; }
-  .shot :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: top; transition: transform 1.2s var(--ease-out-expo); }
-  .shot:hover :global(img) { transform: scale(1.025); }
-
-  .track { position: relative; display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.5rem; padding-top: 0.4rem; }
-  .track-line { position: absolute; left: 0.55rem; right: 12%; top: 0.95rem; height: 1px; background: var(--color-ink); z-index: 0; }
-  .stop { position: relative; z-index: 1; }
-  .pin { display: block; width: 1.1rem; height: 1.1rem; border-radius: 50%; border: 1px solid var(--color-ink); background: #fff; box-shadow: inset 0 0 0 3px #fff, inset 0 0 0 10px var(--color-ink); }
-  @media (max-width: 40rem) {
-    .track { grid-template-columns: 1fr; row-gap: 1.1rem; padding-top: 0; }
-    .stop { display: flex; align-items: center; gap: 0.9rem; }
-    .stop > span:last-child { margin-top: 0 !important; }
-    .pin { flex: none; }
-    .track-line { left: 0.55rem; right: auto; top: 0.5rem; bottom: 0.5rem; width: 1px; height: auto; transform: none !important; }
+  .marquee { position: relative; overflow: hidden; padding-block: 0.5rem; }
+  .track { display: flex; gap: 1rem; width: max-content; padding-inline: 0.5rem; }
+  .slide {
+    position: relative; flex: none; width: min(84vw, 30rem); border-radius: 1.4rem; overflow: hidden;
+    border: 1px solid var(--color-line); display: flex; flex-direction: column;
   }
+  .tone-sand { background: linear-gradient(170deg, #f6efe6, #ece1d2); }
+  .tone-stone { background: linear-gradient(170deg, #f1efec, #e2ddd6); }
+  .tone-lav { background: linear-gradient(170deg, #f1f0fe, #dfdcfb); }
+  .tone-peach { background: linear-gradient(170deg, #fff2e9, #fbe0cf); }
+  .tone-mist { background: linear-gradient(170deg, #f5f6f8, #e4e7ec); }
+  .visual { padding: 1.4rem 1.2rem 0; }
+  .meta { padding: 0.4rem 1.6rem 1.5rem; }
+  .tag { margin-left: 0.5rem; padding: 0.1rem 0.5rem; border-radius: 999px; background: rgb(255 255 255 / 0.7); font-size: 0.75rem; color: var(--color-mute); vertical-align: 0.25em; letter-spacing: 0; }
+  .more { display: inline-flex; align-items: center; gap: 0.4rem; margin-top: 0.8rem; font-size: 0.93rem; font-weight: 500; color: var(--color-ink); text-decoration: underline; text-decoration-color: rgb(14 14 18 / 0.25); }
+  .more:hover { text-decoration-color: currentColor; }
+  .more :global(svg) { transition: transform 0.35s var(--ease-out-expo); }
+  .more:hover :global(svg) { transform: translateX(3px); }
+
+  .admin-visual { aspect-ratio: 16 / 11; display: grid; place-items: center; }
+  .aphone {
+    width: 44%; aspect-ratio: 9 / 16; padding: 0.7rem; border-radius: 1.4rem; background: #fff;
+    box-shadow: 0 0 0 6px #1b1b20, 0 26px 40px -18px rgb(20 18 60 / 0.55); display: flex; flex-direction: column; gap: 0.45rem;
+  }
+  .abar { font-size: 0.72rem; font-weight: 600; padding: 0.2rem 0.2rem 0.4rem; border-bottom: 1px solid var(--color-line); }
+  .astep { display: flex; align-items: center; gap: 0.45rem; font-size: 0.7rem; padding: 0.5rem; border-radius: 0.55rem; background: var(--color-mist); color: var(--color-mute); }
+  .astep.on { background: var(--color-accent); color: #fff; }
+  .astep .dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; opacity: 0.6; }
+
+  .pause {
+    position: absolute; right: 1.25rem; bottom: 1.25rem; z-index: 2; display: grid; place-items: center; width: 2.3rem; height: 2.3rem;
+    border-radius: 50%; background: rgb(255 255 255 / 0.9); border: 1px solid var(--color-line); color: var(--color-ink);
+  }
+  .pause .i-play { display: none; }
+  .pause[aria-pressed="true"] .i-play { display: block; }
+  .pause[aria-pressed="true"] .i-pause { display: none; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    :global(html.js) .track { animation: marquee 70s linear infinite; }
+    .marquee:hover .track, .marquee:focus-within .track, .marquee[data-paused] .track { animation-play-state: paused; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .marquee { overflow-x: auto; }
+    .track > [aria-hidden="true"] { display: none; }
+    .pause { display: none; }
+  }
+  @keyframes marquee { to { transform: translateX(calc(-50% - 0.5rem)); } }
+
+  .case { padding: 1.75rem; }
+  .label { font-size: 0.85rem; font-weight: 500; color: var(--color-ink); }
+  .li { position: relative; padding-left: 1rem; }
+  .li::before { content: ""; position: absolute; left: 0; top: 0.68em; width: 0.4rem; height: 1px; background: var(--color-faint); }
+  .flow { display: grid; gap: 0.5rem; counter-reset: f; }
+  .flow li { counter-increment: f; display: flex; align-items: center; gap: 0.7rem; padding: 0.7rem 0.9rem; border-radius: 0.75rem; background: var(--color-mist); font-weight: 500; }
+  .flow li::before { content: counter(f); display: grid; place-items: center; width: 1.5rem; height: 1.5rem; border-radius: 50%; background: #fff; font-size: 0.78rem; color: var(--color-accent); box-shadow: 0 0 0 1px var(--color-line); }
+  .chip { padding: 0.3rem 0.7rem; border-radius: 999px; border: 1px solid var(--color-line); font-size: 0.86rem; color: var(--color-mute); }
+  .ph { padding: 0.9rem 1rem; border: 1px dashed rgb(14 14 18 / 0.2); border-radius: 0.75rem; font-size: 0.9rem; color: var(--color-faint); text-align: center; }
 </style>
+
+<script>
+  const m = document.querySelector<HTMLElement>('[data-marquee]');
+  const b = m?.querySelector<HTMLButtonElement>('[data-pause]');
+  const l = b?.querySelector<HTMLElement>('[data-pause-label]');
+  b?.addEventListener('click', () => {
+    const paused = b.getAttribute('aria-pressed') !== 'true';
+    b.setAttribute('aria-pressed', String(paused));
+    m!.toggleAttribute('data-paused', paused);
+    if (l) l.textContent = paused ? b.dataset.lPlay! : b.dataset.lPause!;
+  });
+</script>

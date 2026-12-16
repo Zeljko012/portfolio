@@ -1,0 +1,92 @@
+---
+import type { Dict } from '../i18n/sr';
+interface Props { t: Dict }
+const { t } = Astro.props;
+const p = t.process;
+const total = String(p.steps.length).padStart(2, '0');
+---
+<section id="kako-radim" class="py-24 md:py-32" aria-labelledby="process-title">
+  <div class="wrap">
+    <h2 id="process-title" class="h2" data-reveal>{p.title}</h2>
+
+    <ol class="mt-14 space-y-20 md:mt-20 md:space-y-28">
+      {p.steps.map((s, i) => (
+        <li class="step grid items-center gap-8 md:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] md:gap-16">
+          <div class="frame" data-reveal aria-hidden="true">
+            {i === 0 && (
+              <div class="win">
+                <div class="win-bar"><i></i><i></i><i></i><span>{p.v1.app}</span></div>
+                <div class="p-5">
+                  <div class="flex items-center gap-3">
+                    <span class="av">SB</span>
+                    <span class="min-w-0 flex-1"><b class="block text-[0.92rem] font-semibold">{p.v1.from}</b><span class="block text-[0.8rem] text-mute">{p.v1.subject}</span></span>
+                    <span class="tnum text-[0.78rem] text-faint">{p.v1.time}</span>
+                  </div>
+                  <p class="mt-4 text-[0.95rem] leading-relaxed text-ink">{p.v1.text}</p>
+                </div>
+              </div>
+            )}
+            {i === 1 && (
+              <div class="win">
+                <div class="win-bar"><i></i><i></i><i></i><span>{p.v2.label}</span></div>
+                <div class="space-y-2.5 p-5">
+                  <p class="bub me">{p.v2.q}</p>
+                  <p class="bub bot">{p.v2.a}</p>
+                  <span class="btn btn-dark !mt-4 !h-9 !text-[0.85rem]">{p.v2.btn}</span>
+                </div>
+              </div>
+            )}
+            {i === 2 && (
+              <div class="hub">
+                <svg class="wires" viewBox="0 0 400 240" preserveAspectRatio="none"><path d="M200 120 70 45M200 120 330 45M200 120 70 195M200 120 330 195" fill="none" stroke="currentColor" stroke-width="1.2" stroke-dasharray="4 5" /></svg>
+                <span class="core">{p.v3.agent}</span>
+                {p.v3.tools.map((tl, k) => <span class:list={['tool', `t${k}`]}>{tl}</span>)}
+              </div>
+            )}
+            {i === 3 && (
+              <div class="win">
+                <div class="win-bar"><i></i><i></i><i></i><span>Viber</span></div>
+                <div class="space-y-2.5 p-5">
+                  <p class="bub bot"><b class="block text-[0.78rem] font-semibold text-mute">{p.v4.from}</b>{p.v4.q}</p>
+                  <p class="bub me">{p.v4.a}</p>
+                </div>
+              </div>
+            )}
+          </div>
+          <div data-reveal style="--d:.08s">
+            <p class="tnum text-[0.9rem] text-faint"><span class="text-ink">{String(i + 1).padStart(2, '0')}</span> / {total}</p>
+            <h3 class="mt-3 text-[clamp(1.6rem,2.8vw,2.2rem)] font-medium leading-[1.1] tracking-[-0.035em]">{s.name}</h3>
+            <p class="lead mt-4 max-w-[28rem]">{s.detail}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<style>
+  .frame {
+    padding: 2rem 1.5rem; border-radius: 1.5rem; min-height: 17rem; display: grid; place-items: center;
+    background: var(--color-mist); border: 1px solid var(--color-line);
+  }
+  .step:nth-child(even) .frame { background: linear-gradient(165deg, #f3f2ff, #e2dffc); border-color: rgb(74 64 212 / 0.12); }
+  .win { width: min(100%, 26rem); border-radius: 1rem; background: #fff; box-shadow: 0 0 0 1px var(--color-line), 0 24px 40px -26px rgb(30 25 80 / 0.4); overflow: hidden; }
+  .win-bar { display: flex; align-items: center; gap: 0.35rem; padding: 0.6rem 0.8rem; border-bottom: 1px solid var(--color-line); background: #fafafb; font-size: 0.78rem; color: var(--color-mute); }
+  .win-bar i { width: 0.55rem; height: 0.55rem; border-radius: 50%; background: #dcdce2; }
+  .win-bar span { margin-left: 0.5rem; padding: 0.1rem 0.55rem; border-radius: 0.4rem; background: #efeff3; }
+  .av { display: grid; place-items: center; width: 2.2rem; height: 2.2rem; border-radius: 50%; background: var(--color-accent-soft); color: var(--color-accent); font-size: 0.76rem; font-weight: 600; flex: none; }
+  .bub { width: fit-content; max-width: 85%; padding: 0.6rem 0.85rem; border-radius: 1rem; font-size: 0.9rem; line-height: 1.4; }
+  .bub.me { margin-left: auto; background: var(--color-accent); color: #fff; border-bottom-right-radius: 0.3rem; }
+  .bub.bot { background: var(--color-mist); border-bottom-left-radius: 0.3rem; }
+
+  .hub { position: relative; width: min(100%, 26rem); aspect-ratio: 5 / 3; color: rgb(74 64 212 / 0.45); }
+  .wires { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .core, .tool { position: absolute; transform: translate(-50%, -50%); white-space: nowrap; }
+  .core { left: 50%; top: 50%; padding: 0.7rem 1.1rem; border-radius: 0.9rem; background: var(--color-ink); color: #fff; font-weight: 500; font-size: 0.95rem; box-shadow: 0 16px 30px -14px rgb(14 14 18 / 0.55); }
+  .tool { padding: 0.5rem 0.85rem; border-radius: 0.7rem; background: #fff; color: var(--color-ink); font-size: 0.86rem; box-shadow: 0 0 0 1px var(--color-line), 0 10px 20px -14px rgb(30 25 80 / 0.4); }
+  .t0 { left: 17.5%; top: 18.75%; } .t1 { left: 82.5%; top: 18.75%; } .t2 { left: 17.5%; top: 81.25%; } .t3 { left: 82.5%; top: 81.25%; }
+  @media (prefers-reduced-motion: no-preference) {
+    .wires path { animation: flow 1.6s linear infinite; }
+  }
+  @keyframes flow { to { stroke-dashoffset: -18; } }
+</style>

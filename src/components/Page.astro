@@ -2,11 +2,14 @@
 import Base from '../layouts/Base.astro';
 import Header from './Header.astro';
 import Hero from './Hero.astro';
-import Agent from './Agent.astro';
 import Work from './Work.astro';
+import Agent from './Agent.astro';
+import Who from './Who.astro';
+import Process from './Process.astro';
 import Cert from './Cert.astro';
 import Services from './Services.astro';
 import About from './About.astro';
+import Faq from './Faq.astro';
 import Contact from './Contact.astro';
 import Footer from './Footer.astro';
 import type { Dict } from '../i18n/sr';
@@ -18,11 +21,14 @@ const { t } = Astro.props;
   <Header t={t} />
   <main id="sadrzaj">
     <Hero t={t} />
-    <Agent t={t} />
     <Work t={t} />
+    <Agent t={t} />
+    <Who t={t} />
+    <Process t={t} />
     <Cert t={t} />
     <Services t={t} />
     <About t={t} />
+    <Faq t={t} />
     <Contact t={t} />
   </main>
   <Footer t={t} />

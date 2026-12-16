@@ -1,0 +1,175 @@
+---
+import type { Dict } from '../i18n/sr';
+interface Props { t: Dict }
+const { t } = Astro.props;
+const w = t.who;
+const first = w.items[0];
+const appIcon = '<svg width="14" height="14" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9.5c0-3 2.4-5 6-5s6 2 6 5-2.4 5-6 5c-.9 0-1.8-.1-2.5-.4L3.5 15l.8-2.6C3.5 11.6 3 10.6 3 9.5Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>';
+const calIcon = '<svg width="14" height="14" viewBox="0 0 18 18" aria-hidden="true"><rect x="2.5" y="3.5" width="13" height="12" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M2.5 7.5h13M6 2v3M12 2v3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>';
+---
+<section id="za-koga" class="bg-surface py-24 md:py-32" aria-labelledby="who-title" data-who>
+  <div class="wrap">
+    <div class="max-w-[46rem]">
+      <h2 id="who-title" class="h2" data-reveal>{w.title}<span class="soft">{w.titleSoft}</span></h2>
+      <p class="lead mt-6 max-w-[38rem]" data-reveal style="--d:.08s">{w.lead}</p>
+    </div>
+
+    <div class="mt-12 grid gap-10 lg:mt-16 lg:grid-cols-[1fr_minmax(0,30rem)] lg:gap-16">
+      <div class="list" role="tablist" aria-label={w.title} data-reveal>
+        {w.items.map((it, i) => (
+          <button type="button" role="tab" class="tab" id={`who-tab-${i}`} aria-controls="who-panel" aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1} data-i={i}>
+            <span class="tnum num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+            <span class="nm">{it.name}</span>
+            <span class="bar" aria-hidden="true"></span>
+          </button>
+        ))}
+      </div>
+
+      <div id="who-panel" role="tabpanel" aria-labelledby="who-tab-0" class="stage lg:sticky lg:top-24 lg:self-start" data-reveal style="--d:.1s" data-panel
+        data-items={JSON.stringify(w.items)}>
+        <div class="lock">
+          <div class="island" aria-hidden="true"></div>
+          <p class="date">{w.lockDate}</p>
+          <p class="time tnum" aria-hidden="true">9:41</p>
+          <div class="notes" aria-live="polite">
+            <div class="note" data-note>
+              <span class="ic"><Fragment set:html={appIcon} /></span>
+              <span class="min-w-0 flex-1">
+                <span class="row"><b>{w.question}</b><em>{w.min}</em></span>
+                <span class="txt" data-q>{first.q}</span>
+              </span>
+            </div>
+            <div class="note" data-note>
+              <span class="ic ok"><Fragment set:html={calIcon} /></span>
+              <span class="min-w-0 flex-1">
+                <span class="row"><b>{w.booked}</b><em>{w.now}</em></span>
+                <span class="txt" data-n>{first.n}</span>
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <dl class="what">
+          <div><dt>{w.agentLabel}</dt><dd data-agent>{first.agent}</dd></div>
+          <div><dt>{w.siteLabel}</dt><dd data-site>{first.site}</dd></div>
+        </dl>
+        <p class="mt-3 text-center text-[0.8rem] text-faint">{w.example}</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  /* Lista delatnosti: na telefonu traka koja se pomera bočno, na desktopu kolona. */
+  .list { display: flex; gap: 0.5rem; overflow-x: auto; scrollbar-width: none; margin-inline: -1.25rem; padding-inline: 1.25rem; scroll-snap-type: x proximity; }
+  .list::-webkit-scrollbar { display: none; }
+  .tab {
+    position: relative; flex: none; display: flex; align-items: baseline; gap: 0.6rem; scroll-snap-align: start;
+    padding: 0.55rem 0.95rem; border-radius: 999px; border: 1px solid var(--color-line); background: var(--color-bg);
+    font-size: 0.95rem; color: var(--color-mute); transition: color 0.3s, background-color 0.3s, border-color 0.3s;
+  }
+  .tab .num { display: none; }
+  .tab .bar { display: none; }
+  .tab[aria-selected="true"] { background: var(--color-ink); border-color: var(--color-ink); color: #fff; }
+  @media (min-width: 64rem) {
+    .list { flex-direction: column; gap: 0; overflow: visible; margin: 0; padding: 0; border-top: 1px solid var(--color-line); }
+    .tab {
+      width: 100%; padding: 0.95rem 0; border: 0; border-bottom: 1px solid var(--color-line); border-radius: 0; background: none;
+      font-size: clamp(1.35rem, 2.1vw, 1.75rem); letter-spacing: -0.03em; color: var(--color-faint); text-align: left;
+    }
+    .tab .num { display: inline; font-size: 0.8rem; letter-spacing: 0; color: var(--color-faint); width: 1.6rem; }
+    .tab:hover { color: var(--color-mute); }
+    .tab[aria-selected="true"] { background: none; color: var(--color-ink); }
+    .tab[aria-selected="true"] .num { color: var(--color-accent); }
+    .tab .bar { display: block; position: absolute; left: 0; bottom: -1px; height: 1px; width: 0; background: var(--color-ink); }
+    .tab[aria-selected="true"] .bar { width: 100%; transition: width var(--cycle, 4.5s) linear; }
+    :global(.who-static) .tab[aria-selected="true"] .bar { transition: none; }
+  }
+
+  .stage {
+    padding: 2.25rem 1.25rem 1.5rem; border-radius: 1.75rem; border: 1px solid rgb(74 64 212 / 0.12);
+    background: radial-gradient(70% 50% at 50% 0%, rgb(255 255 255 / 0.9), transparent 70%), linear-gradient(165deg, #f4f3ff, #e3e0fc 65%, #d8d4fa);
+  }
+  .lock {
+    position: relative; width: min(100%, 19rem); height: 25rem; margin-inline: auto; padding: 3.2rem 0.8rem 1rem; overflow: hidden;
+    border-radius: 2.7rem 2.7rem 0 0; border: 9px solid #17171c; border-bottom: 0;
+    background:
+      radial-gradient(80% 60% at 30% 90%, #b9b2f6 0%, transparent 70%),
+      radial-gradient(70% 60% at 85% 70%, #f2c9e6 0%, transparent 70%),
+      linear-gradient(180deg, #8f87ec 0%, #c7c1f7 55%, #ece9fd 100%);
+    mask-image: linear-gradient(#000 82%, transparent);
+  }
+  .island { position: absolute; top: 0.55rem; left: 50%; width: 5.4rem; height: 1.5rem; border-radius: 1rem; background: #17171c; transform: translateX(-50%); }
+  .date { text-align: center; color: rgb(255 255 255 / 0.92); font-size: 0.85rem; font-weight: 500; }
+  .time { text-align: center; color: #fff; font-size: 4.2rem; line-height: 1; font-weight: 600; letter-spacing: -0.04em; margin-top: 0.15rem; }
+  .notes { display: grid; gap: 0.45rem; margin-top: 1.4rem; }
+  .note {
+    display: flex; gap: 0.6rem; padding: 0.65rem 0.75rem; border-radius: 1.1rem;
+    background: rgb(255 255 255 / 0.88); box-shadow: 0 8px 20px -12px rgb(40 30 120 / 0.45);
+  }
+  .ic { display: grid; place-items: center; flex: none; width: 1.9rem; height: 1.9rem; border-radius: 0.55rem; background: var(--color-accent); color: #fff; }
+  .ic.ok { background: #1f8a4c; }
+  .row { display: flex; justify-content: space-between; gap: 0.5rem; font-size: 0.76rem; }
+  .row b { font-weight: 600; }
+  .row em { font-style: normal; color: var(--color-mute); white-space: nowrap; }
+  .txt { display: block; font-size: 0.8rem; line-height: 1.35; color: #2b2b33; }
+  .what { display: grid; gap: 0.6rem; margin-top: 1.25rem; padding: 1rem 1.1rem; border-radius: 1rem; background: rgb(255 255 255 / 0.78); }
+  .what div { display: grid; grid-template-columns: 3.4rem 1fr; gap: 0.5rem; font-size: 0.93rem; }
+  .what dt { color: var(--color-accent); font-weight: 500; }
+  .what dd { color: var(--color-ink); }
+
+  @media (prefers-reduced-motion: no-preference) {
+    :global(html.js) .stage.swap [data-note] { animation: note-in 0.7s var(--ease-out-expo) both; }
+    :global(html.js) .stage.swap [data-note]:nth-child(2) { animation-delay: 0.35s; }
+    :global(html.js) .stage.swap .what dd { animation: fade 0.6s var(--ease-soft) both; }
+  }
+  @keyframes note-in { from { opacity: 0; transform: translateY(-14px) scale(0.96); filter: blur(4px); } to { opacity: 1; transform: none; filter: none; } }
+  @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+</style>
+
+<script>
+  type Item = { name: string; agent: string; site: string; q: string; n: string };
+  const root = document.querySelector<HTMLElement>('[data-who]');
+  const panel = root?.querySelector<HTMLElement>('[data-panel]');
+  if (root && panel) {
+    const items: Item[] = JSON.parse(panel.dataset.items || '[]');
+    const tabs = [...root.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
+    const q = panel.querySelector('[data-q]')!, n = panel.querySelector('[data-n]')!;
+    const ag = panel.querySelector('[data-agent]')!, si = panel.querySelector('[data-site]')!;
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const CYCLE = 4500;
+    let cur = 0;
+    let auto = !reduce;
+    let timer: number | undefined;
+    if (reduce) root.classList.add('who-static');
+
+    const select = (i: number, focus = false) => {
+      cur = (i + items.length) % items.length;
+      tabs.forEach((t, k) => {
+        const on = k === cur;
+        t.setAttribute('aria-selected', String(on));
+        t.tabIndex = on ? 0 : -1;
+      });
+      const it = items[cur];
+      q.textContent = it.q; n.textContent = it.n; ag.textContent = it.agent; si.textContent = it.site;
+      panel.setAttribute('aria-labelledby', tabs[cur].id);
+      panel.classList.remove('swap'); void panel.offsetWidth; panel.classList.add('swap');
+      // Na telefonu drži izabrani čip u vidu, bez pomeranja cele strane.
+      const list = tabs[cur].parentElement!;
+      if (list.scrollWidth > list.clientWidth) list.scrollTo({ left: tabs[cur].offsetLeft - 20, behavior: reduce ? 'auto' : 'smooth' });
+      if (focus) tabs[cur].focus();
+    };
+    const stop = () => { auto = false; clearInterval(timer); root.classList.add('who-static'); };
+    const start = () => { if (!auto) return; clearInterval(timer); timer = window.setInterval(() => select(cur + 1), CYCLE); };
+
+    tabs.forEach((t, i) => t.addEventListener('click', () => { stop(); select(i); }));
+    root.querySelector('[role="tablist"]')!.addEventListener('keydown', (e) => {
+      const k = (e as KeyboardEvent).key;
+      const d = k === 'ArrowDown' || k === 'ArrowRight' ? 1 : k === 'ArrowUp' || k === 'ArrowLeft' ? -1 : 0;
+      if (k === 'Home') { stop(); select(0, true); e.preventDefault(); }
+      else if (k === 'End') { stop(); select(items.length - 1, true); e.preventDefault(); }
+      else if (d) { stop(); select(cur + d, true); e.preventDefault(); }
+    });
+    new IntersectionObserver(([e]) => { if (e.isIntersecting) { select(cur); start(); } else clearInterval(timer); }, { threshold: 0.3 }).observe(panel);
+  }
+</script>

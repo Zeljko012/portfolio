@@ -4,44 +4,40 @@ import type { Dict } from '../i18n/sr';
 import { site } from '../site';
 interface Props { t: Dict }
 const { t } = Astro.props;
-const year = new Date().getFullYear();
+const f = t.footer;
+const cols = [
+  { title: f.colWork, links: [{ l: t.nav.work, h: '#radovi' }, { l: t.nav.agent, h: '#agent' }, { l: t.nav.who, h: '#za-koga' }, { l: f.cert, h: '#sertifikat' }] },
+  { title: f.colCoop, links: [{ l: t.nav.process, h: '#kako-radim' }, { l: t.nav.services, h: '#usluge' }, { l: f.about, h: '#o-meni' }, { l: f.faq, h: '#pitanja' }] },
+  { title: f.colContact, links: [{ l: site.email, h: `mailto:${site.email}` }, { l: site.phoneDisplay, h: site.phoneHref }, { l: 'LinkedIn', h: site.linkedin }, { l: 'GitHub', h: site.github }] },
+];
 ---
-<footer class="bg-carbon text-paper">
-  <div class="wrap py-10">
-    <div class="grid border border-[#3a4a63] sm:grid-cols-12">
-      <div class="cell sm:col-span-5">
-        <span class="tb text-[#8fa3bd]">{t.hero.tbDrawn}</span>
-        <span class="mt-1 block font-display text-[1.35rem] font-[650]" style="font-stretch:112%">Željko Prović</span>
-      </div>
-      <div class="cell sm:col-span-4">
-        <span class="tb text-[#8fa3bd]">{t.hero.tbPlaceLabel}</span>
-        <span class="mt-1 block">{t.hero.tbPlace}</span>
-      </div>
-      <div class="cell sm:col-span-3">
-        <span class="tb text-[#8fa3bd]">©</span>
-        <span class="tnum mt-1 block">{year} · {t.footer.rights}</span>
-      </div>
+<footer class="border-t border-line bg-surface">
+  <div class="wrap grid gap-12 py-16 md:grid-cols-[1.3fr_2fr]">
+    <div>
+      <p class="font-semibold tracking-[-0.03em]">Željko Prović.</p>
+      <p class="mt-3 max-w-[18rem] text-[1.35rem] font-medium leading-tight tracking-[-0.03em]">{f.tagline}</p>
     </div>
-    <div class="mt-6 flex flex-wrap items-center justify-between gap-4 text-[0.95rem]">
-      <ul class="flex flex-wrap gap-x-6 gap-y-2">
-        <li><a class="flink" href={`mailto:${site.email}`}>{t.contact.email}</a></li>
-        <li><a class="flink" href={site.linkedin} target="_blank" rel="noopener">LinkedIn</a></li>
-        <li><a class="flink" href={site.github} target="_blank" rel="noopener">GitHub</a></li>
-        <li><a class="flink" href={withBase(t.altPath)} hreflang={t.lang === 'sr' ? 'en' : 'sr'}>{t.altName}</a></li>
-      </ul>
-      <a class="flink" href="#top">{t.footer.top} <svg class="inline-block align-[-1px]" width="10" height="12" viewBox="0 0 10 12" aria-hidden="true"><path d="M5 12V2M1 5.5L5 1.5l4 4" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></a>
+    <div class="grid grid-cols-2 gap-8 sm:grid-cols-3">
+      {cols.map((c, i) => (
+        <div class={i === 2 ? 'col-span-2 sm:col-span-1' : ''}>
+          <p class="text-[0.9rem] font-medium">{c.title}</p>
+          <ul class="mt-4 space-y-2.5">
+            {c.links.map((l) => (<li><a href={l.h} class="flink">{l.l}</a></li>))}
+          </ul>
+        </div>
+      ))}
+    </div>
+  </div>
+  <div class="wrap flex flex-wrap items-center justify-between gap-4 border-t border-line py-6 text-[0.85rem] text-mute">
+    <p>© 2026 Željko Prović. {f.rights}</p>
+    <div class="flex gap-5">
+      <a href={withBase(t.altPath)} hreflang={t.lang === 'sr' ? 'en' : 'sr'} class="flink">{t.altName}</a>
+      <a href="#top" class="flink">{f.top}</a>
     </div>
   </div>
 </footer>
 
 <style>
-  .cell { padding: 0.9rem 1rem; border-bottom: 1px solid #3a4a63; }
-  .cell:last-child { border-bottom: 0; }
-  @media (min-width: 40rem) {
-    .cell { border-bottom: 0; border-right: 1px solid #3a4a63; }
-    .cell:last-child { border-right: 0; }
-  }
-  .flink { color: #d8e0ea; text-decoration: underline; text-decoration-color: #3a4a63; }
-  .flink:hover { color: #fff; text-decoration-color: #8fb3e3; }
-  footer :global(:focus-visible) { outline-color: #8fb3e3; }
+  .flink { color: var(--color-mute); text-decoration: none; font-size: 0.92rem; overflow-wrap: anywhere; transition: color 0.2s; }
+  .flink:hover { color: var(--color-ink); }
 </style>

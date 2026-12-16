@@ -2,73 +2,80 @@
 import { Image } from 'astro:assets';
 import type { Dict } from '../i18n/sr';
 import { site } from '../site';
-import cert from '../assets/img/cert.png';
-import letter from '../assets/img/letter.png';
+import certImg from '../assets/img/cert.png';
+import letterImg from '../assets/img/letter.png';
 interface Props { t: Dict }
 const { t } = Astro.props;
 const c = t.cert;
+// Prsten od crtica oko citata.
+const N = 120;
+const ticks = Array.from({ length: N }, (_, i) => {
+  const a = (i / N) * Math.PI * 2;
+  const long = i % 10 === 0;
+  const r1 = 296, r2 = long ? 276 : 284;
+  return { x1: 300 + r1 * Math.cos(a), y1: 300 + r1 * Math.sin(a), x2: 300 + r2 * Math.cos(a), y2: 300 + r2 * Math.sin(a), long };
+});
+const docs = [
+  { img: certImg, alt: c.certAlt, label: c.certLabel, text: c.certText, href: site.certPdf },
+  { img: letterImg, alt: c.letterAlt, label: c.letterLabel, text: c.letterText, href: site.letterPdf },
+];
 ---
-<section id="sertifikat" class="border-b border-rule bg-carbon text-paper" aria-labelledby="cert-title" data-inview>
-  <div class="wrap py-20 md:py-28">
-    <h2 id="cert-title" class="h-section rise !text-paper">{c.title}</h2>
+<section id="sertifikat" class="overflow-hidden py-24 md:py-32" aria-labelledby="cert-title">
+  <div class="wrap">
+    <h2 id="cert-title" class="sr-only">{c.title}</h2>
 
-    <figure class="mt-12 max-w-[60rem]">
-      <blockquote class="quote rise" style="--d:.1s" lang="en">
-        <span class="mb-6 block h-px w-full max-w-[12rem] bg-[#8fb3e3] draw-x" aria-hidden="true"></span>
+    <figure class="ringwrap" data-reveal>
+      <svg class="dial" viewBox="0 0 600 600" aria-hidden="true">
+        {ticks.map((k) => <line x1={k.x1.toFixed(1)} y1={k.y1.toFixed(1)} x2={k.x2.toFixed(1)} y2={k.y2.toFixed(1)} class={k.long ? 'lg' : ''} />)}
+      </svg>
+      <blockquote lang="en" class="quote">
         <p>“{c.quote}”</p>
       </blockquote>
-      <figcaption class="rise mt-6 flex items-center gap-4" style="--d:.2s">
-        <span class="h-px w-10 bg-[#8fb3e3]"></span>
-        <span class="tb text-[#c9d8ee]">{c.quoteBy}</span>
+      <figcaption class="mt-7 text-center">
+        <span class="block font-medium">{c.quoteBy}</span>
+        <span class="block text-[0.92rem] text-mute">{c.quoteRole}</span>
       </figcaption>
-      {c.translation && <p class="rise mt-6 max-w-[46rem] text-[0.98rem] leading-relaxed text-[#b7c3d4]" style="--d:.25s">{c.translation}</p>}
     </figure>
+    {t.lang === 'sr' && <p class="mx-auto mt-10 max-w-[40rem] text-center text-[0.95rem] text-mute" data-reveal>{c.translation}</p>}
 
-    <div class="mt-16 grid gap-8 md:grid-cols-12 md:gap-10">
-      <a href={site.certPdf} target="_blank" rel="noopener" class="doc rise group md:col-span-7" style="--d:.2s">
-        <span class="frame block overflow-hidden bg-paper">
-          <Image src={cert} alt={c.certAlt} widths={[600, 900, 1300]} sizes="(min-width: 768px) 640px, 100vw" class="block h-auto w-full" loading="lazy" />
-        </span>
-        <span class="mt-4 flex items-start justify-between gap-4">
-          <span>
-            <span class="tb block text-[#8fb3e3]">{c.certLabel}</span>
-            <span class="mt-1.5 block text-[0.98rem] text-[#d8e0ea]">{c.certText}</span>
-          </span>
-          <span class="open tb shrink-0">{c.open}</span>
-        </span>
-      </a>
-      <a href={site.letterPdf} target="_blank" rel="noopener" class="doc rise group md:col-span-5" style="--d:.3s">
-        <span class="frame block overflow-hidden bg-paper">
-          <Image src={letter} alt={c.letterAlt} widths={[450, 700, 950]} sizes="(min-width: 768px) 460px, 100vw" class="block h-auto w-full" loading="lazy" />
-        </span>
-        <span class="mt-4 flex items-start justify-between gap-4">
-          <span>
-            <span class="tb block text-[#8fb3e3]">{c.letterLabel}</span>
-            <span class="mt-1.5 block text-[0.98rem] text-[#d8e0ea]">{c.letterText}</span>
-          </span>
-          <span class="open tb shrink-0">{c.open}</span>
-        </span>
-      </a>
+    <div class="mx-auto mt-16 grid max-w-[56rem] gap-5 sm:grid-cols-2">
+      {docs.map((d, i) => (
+        <a href={d.href} target="_blank" rel="noopener" class="doc card group" data-reveal style={`--d:${i * 0.08}s`}>
+          <div class="thumb">
+            <Image src={d.img} alt={d.alt} widths={[360, 720]} sizes="(min-width: 640px) 26rem, 90vw" class="h-full w-full object-cover object-top transition-transform duration-700 group-hover:scale-[1.02]" />
+          </div>
+          <div class="flex items-end justify-between gap-4 p-5">
+            <span>
+              <span class="block font-medium">{d.label}</span>
+              <span class="mt-0.5 block text-[0.9rem] text-mute">{d.text}</span>
+            </span>
+            <span class="pdf">{c.open}</span>
+          </div>
+        </a>
+      ))}
     </div>
   </div>
 </section>
 
 <style>
-  .quote p {
-    font-family: var(--font-display);
-    font-size: clamp(1.45rem, 2.7vw, 2.3rem);
-    font-stretch: 100%;
-    font-weight: 450;
-    line-height: 1.25;
-    letter-spacing: -0.015em;
-    color: #fbfbf8;
+  .ringwrap { position: relative; max-width: 40rem; margin-inline: auto; aspect-ratio: 1; display: flex; flex-direction: column; justify-content: center; padding: 0 12%; }
+  .dial { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .dial line { stroke: rgb(74 64 212 / 0.28); stroke-width: 1.6; stroke-linecap: round; }
+  .dial line.lg { stroke: var(--color-accent); stroke-width: 2.2; }
+  .quote p { font-size: clamp(1.15rem, 2.4vw, 1.6rem); line-height: 1.32; letter-spacing: -0.02em; font-weight: 500; text-align: center; }
+  @media (max-width: 40rem) {
+    .ringwrap { aspect-ratio: auto; padding: 4.5rem 0.5rem; }
+    .dial { inset: 50% auto auto 50%; width: 150%; height: auto; aspect-ratio: 1; transform: translate(-50%, -50%); opacity: 0.6; }
   }
-  .doc { color: inherit; text-decoration: none; display: block; }
-  .doc .frame { outline: 1px solid rgb(143 179 227 / 0.35); outline-offset: 8px; transition: outline-color 0.4s, outline-offset 0.5s var(--ease-out-expo); }
-  .doc:hover .frame { outline-color: #8fb3e3; outline-offset: 12px; }
-  .doc :global(img) { transition: transform 1s var(--ease-out-expo); }
-  .doc:hover :global(img) { transform: scale(1.015); }
-  .open { color: #fbfbf8; border-bottom: 1px solid #8fb3e3; padding-bottom: 2px; }
-  #sertifikat :global(::selection) { background: #8fb3e3; color: #0f1b2d; }
-  #sertifikat :global(:focus-visible) { outline-color: #8fb3e3; }
+  @media (prefers-reduced-motion: no-preference) {
+    .dial { animation: spin 140s linear infinite; }
+    @media (max-width: 40rem) { .dial { animation: spin-c 140s linear infinite; } }
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  @keyframes spin-c { to { transform: translate(-50%, -50%) rotate(360deg); } }
+
+  .doc { display: block; overflow: hidden; text-decoration: none; color: inherit; transition: border-color 0.3s, box-shadow 0.3s; }
+  .doc:hover { border-color: rgb(14 14 18 / 0.18); box-shadow: 0 20px 40px -28px rgb(30 25 80 / 0.4); }
+  .thumb { aspect-ratio: 4 / 3; overflow: hidden; background: var(--color-mist); border-bottom: 1px solid var(--color-line); }
+  .pdf { flex: none; padding: 0.3rem 0.7rem; border-radius: 999px; border: 1px solid var(--color-line); font-size: 0.82rem; color: var(--color-ink); }
 </style>
