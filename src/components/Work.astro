@@ -1,25 +1,22 @@
 ---
 import type { Dict } from '../i18n/sr';
 import { site } from '../site';
-import Devices from './Devices.astro';
-import juta from '../assets/img/juta.png';
-import jutaM from '../assets/img/juta-m.png';
-import lumora from '../assets/img/lumora.png';
-import lumoraM from '../assets/img/lumora-m.png';
-import petzy from '../assets/img/petzy.png';
-import petzyM from '../assets/img/petzy-m.png';
-import farmflow from '../assets/img/farmflow.png';
-import farmflowM from '../assets/img/farmflow-m.png';
+import { Image } from 'astro:assets';
+import shJuta from '../assets/img/showcase/juta.jpg';
+import shLumora from '../assets/img/showcase/lumora.jpg';
+import shPetzy from '../assets/img/showcase/petzy.jpg';
+import shFarm from '../assets/img/showcase/farmflow.jpg';
+import shAdmin from '../assets/img/showcase/admin.jpg';
 interface Props { t: Dict }
 const { t } = Astro.props;
 const w = t.work;
 
 const cards = [
-  { key: 'juta', name: w.juta.name, desc: w.cards.juta, url: site.juta, desk: juta, mob: jutaM, alt: w.juta.alt, tone: 'sand' },
-  { key: 'lumora', name: w.lumora.name, desc: w.cards.lumora, url: site.lumora, desk: lumora, mob: lumoraM, alt: w.lumora.alt, tone: 'stone' },
-  { key: 'admin', name: w.admin.name, desc: w.cards.admin, tone: 'lav' },
-  { key: 'petzy', name: 'Petzy', desc: w.cards.petzy, url: 'https://petzy-nu.vercel.app', desk: petzy, mob: petzyM, alt: w.petzyAlt, tone: 'peach', tag: w.inProgress },
-  { key: 'farmflow', name: 'FarmFlow', desc: w.cards.farmflow, url: 'https://farmflow-mu.vercel.app', desk: farmflow, mob: farmflowM, alt: w.farmflowAlt, tone: 'mist' },
+  { key: 'juta', name: w.juta.name, desc: w.cards.juta, url: site.juta, img: shJuta, alt: w.juta.alt },
+  { key: 'lumora', name: w.lumora.name, desc: w.cards.lumora, url: site.lumora, img: shLumora, alt: w.lumora.alt },
+  { key: 'admin', name: w.admin.name, desc: w.cards.admin, img: shAdmin, alt: w.admin.name },
+  { key: 'petzy', name: 'Petzy', desc: w.cards.petzy, url: 'https://petzy-nu.vercel.app', img: shPetzy, alt: w.petzyAlt, tag: w.inProgress },
+  { key: 'farmflow', name: 'FarmFlow', desc: w.cards.farmflow, url: 'https://farmflow-mu.vercel.app', img: shFarm, alt: w.farmflowAlt },
 ];
 const arrow = '<svg width="14" height="10" viewBox="0 0 16 12" aria-hidden="true"><path d="M1 6h13M9.5 1.5 14 6l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 ---
@@ -29,21 +26,8 @@ const arrow = '<svg width="14" height="10" viewBox="0 0 16 12" aria-hidden="true
   <div class="marquee" data-marquee>
     <ul class="track">
       {[0, 1].map((copy) => cards.map((c) => (
-        <li class:list={['slide', `tone-${c.tone}`]} aria-hidden={copy === 1 ? 'true' : undefined}>
-          <div class="visual">
-            {c.desk ? (
-              <Devices desk={c.desk} mob={c.mob} alt={copy === 0 ? c.alt! : ''} />
-            ) : (
-              <div class="admin-visual" aria-hidden="true">
-                <div class="aphone">
-                  <div class="abar"><span>Lumora Admin</span></div>
-                  {w.admin.flow.map((f, i) => (
-                    <div class:list={['astep', i === 1 && 'on']}><span class="dot"></span>{f}</div>
-                  ))}
-                </div>
-              </div>
-            )}
-          </div>
+        <li class="slide" aria-hidden={copy === 1 ? 'true' : undefined}>
+          <Image src={c.img} alt={copy === 0 ? c.alt : ''} widths={[420, 640, 900]} sizes="(min-width: 640px) 26rem, 80vw" class="photo" loading={copy === 0 && c.key === 'juta' ? 'eager' : 'lazy'} />
           <div class="meta">
             <h3 class="text-[1.3rem] font-medium tracking-[-0.025em]">{c.name}{c.tag && <span class="tag">{c.tag}</span>}</h3>
             <p class="mt-1 text-[0.95rem] text-mute">{c.desc}</p>
@@ -115,37 +99,23 @@ const arrow = '<svg width="14" height="10" viewBox="0 0 16 12" aria-hidden="true
 </section>
 
 <style>
-  .marquee { position: relative; overflow: hidden; padding-block: 0.5rem; }
+  .marquee { position: relative; overflow: hidden; padding: 0.5rem 0 3.75rem; }
   .track { display: flex; gap: 1rem; width: max-content; padding-inline: 0.5rem; }
   .slide {
-    position: relative; flex: none; width: min(84vw, 30rem); border-radius: 1.4rem; overflow: hidden;
-    border: 1px solid var(--color-line); display: flex; flex-direction: column;
+    position: relative; flex: none; width: min(78vw, 24rem); border-radius: 1.4rem; overflow: hidden;
+    background: var(--color-surface); box-shadow: 0 0 0 1px var(--color-line);
   }
-  .tone-sand { background: linear-gradient(170deg, #f6efe6, #ece1d2); }
-  .tone-stone { background: linear-gradient(170deg, #f1efec, #e2ddd6); }
-  .tone-lav { background: linear-gradient(170deg, #f1f0fe, #dfdcfb); }
-  .tone-peach { background: linear-gradient(170deg, #fff2e9, #fbe0cf); }
-  .tone-mist { background: linear-gradient(170deg, #f5f6f8, #e4e7ec); }
-  .visual { padding: 1.4rem 1.2rem 0; }
-  .meta { padding: 0.4rem 1.6rem 1.5rem; }
-  .tag { margin-left: 0.5rem; padding: 0.1rem 0.5rem; border-radius: 999px; background: rgb(255 255 255 / 0.7); font-size: 0.75rem; color: var(--color-mute); vertical-align: 0.25em; letter-spacing: 0; }
-  .more { display: inline-flex; align-items: center; gap: 0.4rem; margin-top: 0.8rem; font-size: 0.93rem; font-weight: 500; color: var(--color-ink); text-decoration: underline; text-decoration-color: rgb(14 14 18 / 0.25); }
+  .photo { display: block; width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; transition: transform 1.2s var(--ease-out-expo); }
+  .slide:hover .photo { transform: scale(1.03); }
+  .meta { position: relative; padding: 1.1rem 1.4rem 1.35rem; background: var(--color-surface); border-top: 1px solid var(--color-line); }
+  .tag { margin-left: 0.5rem; padding: 0.1rem 0.5rem; border-radius: 999px; background: rgb(14 14 18 / 0.06); font-size: 0.75rem; color: var(--color-mute); vertical-align: 0.25em; letter-spacing: 0; }
+  .more { display: inline-flex; align-items: center; gap: 0.4rem; margin-top: 0.7rem; font-size: 0.93rem; font-weight: 500; color: var(--color-ink); text-decoration: underline; text-decoration-color: rgb(14 14 18 / 0.25); }
   .more:hover { text-decoration-color: currentColor; }
   .more :global(svg) { transition: transform 0.35s var(--ease-out-expo); }
   .more:hover :global(svg) { transform: translateX(3px); }
 
-  .admin-visual { aspect-ratio: 16 / 11; display: grid; place-items: center; }
-  .aphone {
-    width: 44%; aspect-ratio: 9 / 16; padding: 0.7rem; border-radius: 1.4rem; background: #fff;
-    box-shadow: 0 0 0 6px #1b1b20, 0 26px 40px -18px rgb(20 18 60 / 0.55); display: flex; flex-direction: column; gap: 0.45rem;
-  }
-  .abar { font-size: 0.72rem; font-weight: 600; padding: 0.2rem 0.2rem 0.4rem; border-bottom: 1px solid var(--color-line); }
-  .astep { display: flex; align-items: center; gap: 0.45rem; font-size: 0.7rem; padding: 0.5rem; border-radius: 0.55rem; background: var(--color-mist); color: var(--color-mute); }
-  .astep.on { background: var(--color-accent); color: #fff; }
-  .astep .dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; opacity: 0.6; }
-
   .pause {
-    position: absolute; right: 1.25rem; bottom: 1.25rem; z-index: 2; display: grid; place-items: center; width: 2.3rem; height: 2.3rem;
+    position: absolute; right: 1.25rem; bottom: 0.25rem; z-index: 2; display: grid; place-items: center; width: 2.3rem; height: 2.3rem;
     border-radius: 50%; background: rgb(255 255 255 / 0.9); border: 1px solid var(--color-line); color: var(--color-ink);
   }
   .pause .i-play { display: none; }
