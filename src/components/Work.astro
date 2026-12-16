@@ -27,7 +27,7 @@ const arrow = '<svg width="14" height="10" viewBox="0 0 16 12" aria-hidden="true
     <ul class="track">
       {[0, 1].map((copy) => cards.map((c) => (
         <li class="slide" aria-hidden={copy === 1 ? 'true' : undefined}>
-          <Image src={c.img} alt={copy === 0 ? c.alt : ''} widths={[420, 640, 900]} sizes="(min-width: 640px) 26rem, 80vw" class="photo" loading={copy === 0 && c.key === 'juta' ? 'eager' : 'lazy'} />
+          <Image src={c.img} alt={copy === 0 ? c.alt : ''} widths={[420, 640, 900]} sizes="(min-width: 640px) 26rem, 80vw" class="photo" loading="eager" decoding="async" fetchpriority={copy === 0 && c.key === 'juta' ? 'high' : 'low'} draggable="false" />
           <div class="meta">
             <h3 class="text-[1.3rem] font-medium tracking-[-0.025em]">{c.name}{c.tag && <span class="tag">{c.tag}</span>}</h3>
             <p class="mt-1 text-[0.95rem] text-mute">{c.desc}</p>
@@ -100,13 +100,14 @@ const arrow = '<svg width="14" height="10" viewBox="0 0 16 12" aria-hidden="true
 
 <style>
   .marquee { position: relative; overflow: hidden; padding: 0.5rem 0 3.75rem; }
-  .track { display: flex; gap: 1rem; width: max-content; padding-inline: 0.5rem; }
+  .track { display: flex; width: max-content; will-change: transform; backface-visibility: hidden; }
+  .track > .slide { margin-right: 1rem; }
   .slide {
     position: relative; flex: none; width: min(78vw, 24rem); border-radius: 1.4rem; overflow: hidden;
     background: var(--color-surface); box-shadow: 0 0 0 1px var(--color-line);
   }
   .photo { display: block; width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; transition: transform 1.2s var(--ease-out-expo); }
-  .slide:hover .photo { transform: scale(1.03); }
+  .slide:hover .photo { transform: scale(1.025); }
   .meta { position: relative; padding: 1.1rem 1.4rem 1.35rem; background: var(--color-surface); border-top: 1px solid var(--color-line); }
   .tag { margin-left: 0.5rem; padding: 0.1rem 0.5rem; border-radius: 999px; background: rgb(14 14 18 / 0.06); font-size: 0.75rem; color: var(--color-mute); vertical-align: 0.25em; letter-spacing: 0; }
   .more { display: inline-flex; align-items: center; gap: 0.4rem; margin-top: 0.7rem; font-size: 0.93rem; font-weight: 500; color: var(--color-ink); text-decoration: underline; text-decoration-color: rgb(14 14 18 / 0.25); }
@@ -123,15 +124,12 @@ const arrow = '<svg width="14" height="10" viewBox="0 0 16 12" aria-hidden="true
   .pause[aria-pressed="true"] .i-pause { display: none; }
 
   @media (prefers-reduced-motion: no-preference) {
-    :global(html.js) .track { animation: marquee 70s linear infinite; }
-    .marquee:hover .track, .marquee:focus-within .track, .marquee[data-paused] .track { animation-play-state: paused; }
   }
   @media (prefers-reduced-motion: reduce) {
     .marquee { overflow-x: auto; }
     .track > [aria-hidden="true"] { display: none; }
     .pause { display: none; }
   }
-  @keyframes marquee { to { transform: translateX(calc(-50% - 0.5rem)); } }
 
   .case { padding: 1.75rem; }
   .label { font-size: 0.85rem; font-weight: 500; color: var(--color-ink); }
@@ -145,13 +143,46 @@ const arrow = '<svg width="14" height="10" viewBox="0 0 16 12" aria-hidden="true
 </style>
 
 <script>
+  // Beskonačna traka: pomeranje preko requestAnimationFrame, tačno za širinu jednog kruga,
+  // pa nema skoka na kraju. Na prelazak mišem/fokus traka postepeno uspori i stane.
   const m = document.querySelector<HTMLElement>('[data-marquee]');
+  const track = m?.querySelector<HTMLElement>('.track');
   const b = m?.querySelector<HTMLButtonElement>('[data-pause]');
   const l = b?.querySelector<HTMLElement>('[data-pause-label]');
-  b?.addEventListener('click', () => {
-    const paused = b.getAttribute('aria-pressed') !== 'true';
-    b.setAttribute('aria-pressed', String(paused));
-    m!.toggleAttribute('data-paused', paused);
-    if (l) l.textContent = paused ? b.dataset.lPlay! : b.dataset.lPause!;
-  });
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  if (m && track && b && !reduce.matches) {
+    const SPEED = 38; // px u sekundi
+    let loop = 0, x = 0, v = SPEED, hover = false, paused = false, visible = true, last = 0, raf = 0;
+    const measure = () => {
+      const half = track.children.length / 2;
+      const first = track.children[0] as HTMLElement, mid = track.children[half] as HTMLElement;
+      loop = mid.getBoundingClientRect().left - first.getBoundingClientRect().left;
+    };
+    const frame = (t: number) => {
+      const dt = last ? Math.min((t - last) / 1000, 0.05) : 0;
+      last = t;
+      const target = hover || paused ? 0 : SPEED;
+      v += (target - v) * Math.min(1, dt * 4);
+      x += v * dt;
+      if (loop > 0) x %= loop;
+      track.style.transform = `translate3d(${-x}px,0,0)`;
+      raf = visible ? requestAnimationFrame(frame) : 0;
+    };
+    const start = () => { if (!raf) { last = 0; raf = requestAnimationFrame(frame); } };
+    measure();
+    new ResizeObserver(measure).observe(track);
+    new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) start(); }).observe(m);
+    m.addEventListener('pointerenter', (e) => { if ((e as PointerEvent).pointerType === 'mouse') hover = true; });
+    m.addEventListener('pointerleave', () => { hover = false; });
+    m.addEventListener('focusin', () => { hover = true; });
+    m.addEventListener('focusout', () => { hover = false; });
+    b.addEventListener('click', () => {
+      paused = !paused;
+      b.setAttribute('aria-pressed', String(paused));
+      if (l) l.textContent = paused ? b.dataset.lPlay! : b.dataset.lPause!;
+    });
+    start();
+  } else if (b) {
+    b.hidden = true;
+  }
 </script>
