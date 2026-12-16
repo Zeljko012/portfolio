@@ -25,18 +25,18 @@ const arrow = '<svg width="14" height="10" viewBox="0 0 16 12" aria-hidden="true
 
   <div class="marquee" data-marquee>
     <ul class="track">
-      {[0, 1].map((copy) => cards.map((c) => (
-        <li class="slide" aria-hidden={copy === 1 ? 'true' : undefined}>
-          <Image src={c.img} alt={copy === 0 ? c.alt : ''} widths={[420, 640, 900]} sizes="(min-width: 640px) 26rem, 80vw" class="photo" loading="eager" decoding="async" fetchpriority={copy === 0 && c.key === 'juta' ? 'high' : 'low'} draggable="false" />
+      {[0, 1, 2].map((copy) => cards.map((c) => (
+        <li class="slide" data-copy={copy} aria-hidden={copy > 0 ? 'true' : undefined}>
+          <Image src={c.img} alt={copy === 0 ? c.alt : ''} widths={[480, 720, 960]} sizes="(min-width: 768px) 30rem, 72vw" class="photo" loading="eager" decoding="async" fetchpriority={copy === 0 && c.key === 'juta' ? 'high' : 'low'} draggable="false" />
           <div class="meta">
-            <h3 class="text-[1.3rem] font-medium tracking-[-0.025em]">{c.name}{c.tag && <span class="tag">{c.tag}</span>}</h3>
-            <p class="mt-1 text-[0.95rem] text-mute">{c.desc}</p>
+            <h3 class="name">{c.name}{c.tag && <span class="tag">{c.tag}</span>}</h3>
+            <p class="desc">{c.desc}</p>
             {c.url ? (
-              <a href={c.url} target="_blank" rel="noopener" class="more" tabindex={copy === 1 ? -1 : undefined}>
+              <a href={c.url} target="_blank" rel="noopener" class="more" tabindex={copy > 0 ? -1 : undefined}>
                 {w.visit} <Fragment set:html={arrow} />
               </a>
             ) : (
-              <a href="#admin" class="more" tabindex={copy === 1 ? -1 : undefined}>{w.admin.kind} <Fragment set:html={arrow} /></a>
+              <a href="#admin" class="more" tabindex={copy > 0 ? -1 : undefined}>{w.admin.kind} <Fragment set:html={arrow} /></a>
             )}
           </div>
         </li>
@@ -99,19 +99,39 @@ const arrow = '<svg width="14" height="10" viewBox="0 0 16 12" aria-hidden="true
 </section>
 
 <style>
-  .marquee { position: relative; overflow: hidden; padding: 0.5rem 0 3.75rem; }
+  .marquee { position: relative; overflow: hidden; padding: 0.25rem 0 3.5rem; }
   .track { display: flex; width: max-content; will-change: transform; backface-visibility: hidden; }
   .track > .slide { margin-right: 1rem; }
+  /* Dušanove mere: na računaru visoka kartica (468×763 na 1440), na telefonu niska i široka */
   .slide {
-    position: relative; flex: none; width: min(78vw, 24rem); border-radius: 1.4rem; overflow: hidden;
-    background: var(--color-surface); box-shadow: 0 0 0 1px var(--color-line);
+    position: relative; flex: none; width: 72vw; aspect-ratio: 4 / 3; border-radius: 0.75rem; overflow: hidden;
+    background: var(--color-mist); isolation: isolate;
   }
-  .photo { display: block; width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; transition: transform 1.2s var(--ease-out-expo); }
-  .slide:hover .photo { transform: scale(1.025); }
-  .meta { position: relative; padding: 1.1rem 1.4rem 1.35rem; background: var(--color-surface); border-top: 1px solid var(--color-line); }
-  .tag { margin-left: 0.5rem; padding: 0.1rem 0.5rem; border-radius: 999px; background: rgb(14 14 18 / 0.06); font-size: 0.75rem; color: var(--color-mute); vertical-align: 0.25em; letter-spacing: 0; }
-  .more { display: inline-flex; align-items: center; gap: 0.4rem; margin-top: 0.7rem; font-size: 0.93rem; font-weight: 500; color: var(--color-ink); text-decoration: underline; text-decoration-color: rgb(14 14 18 / 0.25); }
-  .more:hover { text-decoration-color: currentColor; }
+  @media (min-width: 768px) {
+    .slide { width: clamp(18rem, 32.5vw, 29.25rem); aspect-ratio: 468 / 763; }
+  }
+  .photo {
+    position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 42%;
+    transition: transform 1.2s var(--ease-out-expo);
+  }
+  .slide:hover .photo { transform: scale(1.03); }
+  .slide::after {
+    content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+    background: linear-gradient(to bottom, rgb(14 12 10 / 0.02) 18%, rgb(14 12 10 / 0.42) 55%, rgb(14 12 10 / 0.68));
+  }
+  @media (min-width: 768px) {
+    .slide::after { background: linear-gradient(to bottom, rgb(14 12 10 / 0) 45%, rgb(14 12 10 / 0.38) 72%, rgb(14 12 10 / 0.62)); }
+  }
+  .meta { position: absolute; inset: auto 0 0 0; z-index: 2; padding: 1.1rem 1.25rem 1.2rem; color: #f7f8f8; }
+  .name { font-size: 1.25rem; font-weight: 500; letter-spacing: -0.03em; line-height: 1.15; text-shadow: 0 1px 12px rgb(0 0 0 / 0.25); }
+  .desc { margin-top: 0.3rem; font-size: 0.875rem; line-height: 1.4; color: rgb(247 248 248 / 0.88); max-width: 30ch; }
+  @media (min-width: 768px) {
+    .meta { padding: 1.5rem 1.5rem 1.75rem; }
+    .name { font-size: 1.5rem; }
+  }
+  .tag { margin-left: 0.5rem; padding: 0.1rem 0.5rem; border-radius: 999px; background: rgb(255 255 255 / 0.18); font-size: 0.72rem; color: #fff; vertical-align: 0.3em; letter-spacing: 0; }
+  .more { display: inline-flex; align-items: center; gap: 0.4rem; margin-top: 0.65rem; font-size: 0.875rem; font-weight: 500; color: #fff; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgb(255 255 255 / 0.45); }
+  .more:hover { text-decoration-color: #fff; }
   .more :global(svg) { transition: transform 0.35s var(--ease-out-expo); }
   .more:hover :global(svg) { transform: translateX(3px); }
 
@@ -127,7 +147,7 @@ const arrow = '<svg width="14" height="10" viewBox="0 0 16 12" aria-hidden="true
   }
   @media (prefers-reduced-motion: reduce) {
     .marquee { overflow-x: auto; }
-    .track > [aria-hidden="true"] { display: none; }
+    .track > [data-copy]:not([data-copy="0"]) { display: none; }
     .pause { display: none; }
   }
 
@@ -143,39 +163,52 @@ const arrow = '<svg width="14" height="10" viewBox="0 0 16 12" aria-hidden="true
 </style>
 
 <script>
-  // Beskonačna traka: pomeranje preko requestAnimationFrame, tačno za širinu jednog kruga,
-  // pa nema skoka na kraju. Na prelazak mišem/fokus traka postepeno uspori i stane.
+  // Beskonačna traka bez prekida: pomeranje preko requestAnimationFrame za tačnu širinu
+  // jednog kompleta kartica. Kompleta ima onoliko koliko treba da ekran nikad ne ostane prazan,
+  // ma koliko širok bio. Ne staje na prelazak mišem; zaustavlja je samo dugme za pauzu.
   const m = document.querySelector<HTMLElement>('[data-marquee]');
   const track = m?.querySelector<HTMLElement>('.track');
   const b = m?.querySelector<HTMLButtonElement>('[data-pause]');
   const l = b?.querySelector<HTMLElement>('[data-pause-label]');
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
   if (m && track && b && !reduce.matches) {
-    const SPEED = 38; // px u sekundi
-    let loop = 0, x = 0, v = SPEED, hover = false, paused = false, visible = true, last = 0, raf = 0;
-    const measure = () => {
-      const half = track.children.length / 2;
-      const first = track.children[0] as HTMLElement, mid = track.children[half] as HTMLElement;
-      loop = mid.getBoundingClientRect().left - first.getBoundingClientRect().left;
+    const SPEED = 42; // px u sekundi
+    const set = [...track.querySelectorAll<HTMLElement>('[data-copy="0"]')];
+    let loop = 0, x = 0, v = SPEED, paused = false, visible = true, last = 0, raf = 0;
+    const fill = () => {
+      const first = track.querySelector<HTMLElement>('[data-copy="0"]')!;
+      const second = track.querySelector<HTMLElement>('[data-copy="1"]')!;
+      loop = second.getBoundingClientRect().left - first.getBoundingClientRect().left;
+      if (loop <= 0) return;
+      // potrebno: širina ekrana + jedan krug, plus rezerva
+      let copies = track.querySelectorAll('[data-copy="0"]').length ? track.children.length / set.length : 0;
+      const need = Math.ceil((m.clientWidth + loop) / loop) + 1;
+      while (copies < need) {
+        for (const el of set) {
+          const c = el.cloneNode(true) as HTMLElement;
+          c.dataset.copy = String(copies);
+          c.setAttribute('aria-hidden', 'true');
+          c.querySelectorAll('a').forEach((a) => a.setAttribute('tabindex', '-1'));
+          c.querySelectorAll('img').forEach((i) => { i.alt = ''; i.removeAttribute('fetchpriority'); });
+          track.appendChild(c);
+        }
+        copies++;
+      }
+      x %= loop;
     };
     const frame = (t: number) => {
       const dt = last ? Math.min((t - last) / 1000, 0.05) : 0;
       last = t;
-      const target = hover || paused ? 0 : SPEED;
-      v += (target - v) * Math.min(1, dt * 4);
+      v += ((paused ? 0 : SPEED) - v) * Math.min(1, dt * 5);
       x += v * dt;
-      if (loop > 0) x %= loop;
+      if (loop > 0 && x >= loop) x -= loop;
       track.style.transform = `translate3d(${-x}px,0,0)`;
       raf = visible ? requestAnimationFrame(frame) : 0;
     };
     const start = () => { if (!raf) { last = 0; raf = requestAnimationFrame(frame); } };
-    measure();
-    new ResizeObserver(measure).observe(track);
-    new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) start(); }).observe(m);
-    m.addEventListener('pointerenter', (e) => { if ((e as PointerEvent).pointerType === 'mouse') hover = true; });
-    m.addEventListener('pointerleave', () => { hover = false; });
-    m.addEventListener('focusin', () => { hover = true; });
-    m.addEventListener('focusout', () => { hover = false; });
+    fill();
+    new ResizeObserver(fill).observe(m);
+    new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) start(); }, { rootMargin: '200px 0px' }).observe(m);
     b.addEventListener('click', () => {
       paused = !paused;
       b.setAttribute('aria-pressed', String(paused));
