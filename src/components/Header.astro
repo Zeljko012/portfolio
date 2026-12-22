@@ -27,7 +27,7 @@ const alt = t.lang === 'sr' ? { href: withBase('/en/'), lang: 'en', label: 'EN' 
     </nav>
 
     <div class="flex items-center gap-2">
-      <a href={alt.href} hreflang={alt.lang} lang={alt.lang} class="btn btn-line !h-11 !px-4 !text-[0.9rem]" aria-label={t.nav.langSwitch}>{alt.label}</a>
+      <a href={alt.href} hreflang={alt.lang} lang={alt.lang} class="btn btn-line !h-11 !px-4 !text-[0.9rem]" aria-label={`${alt.label}: ${t.nav.langSwitch}`}>{alt.label}</a>
       <a href="#kontakt" class="btn btn-dark hidden !h-11 !px-5 !text-[0.9rem] sm:inline-flex">{t.hero.ctaContact}</a>
       <button type="button" class="menu-btn lg:hidden" aria-expanded="false" aria-controls="mobile-nav" data-menu>
         <span class="sr-only">{t.nav.menu}</span>
