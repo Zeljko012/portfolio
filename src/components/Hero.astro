@@ -1,63 +1,126 @@
 ---
 import type { Dict } from '../i18n/sr';
-import Avatar from './Avatar.astro';
+import Words from './Words.astro';
 interface Props { t: Dict }
 const { t } = Astro.props;
 const h = t.hero;
-const words = h.title.split(' ');
+const ic: Record<string, string> = {
+  cal: '<rect x="4" y="5.500" width="16" height="14.500" rx="3"/><path d="M4 10h16M8.500 3.500v4M15.500 3.500v4M9 15l2 2 4-4"/>',
+  bag: '<path d="M5.500 8h13l1 12h-15ZM9 10.500V7a3 3 0 0 1 6 0v3.500"/>',
+  chat: '<path d="M4 11.500C4 7.400 7.400 4.500 12 4.500s8 2.900 8 7-3.400 7-8 7c-1 0-2-.1-2.900-.4L5 20l.9-3.500A6.800 6.800 0 0 1 4 11.500ZM9 11.500l2.200 2.200 4-4.200"/>',
+};
 ---
-<section class="hero dotted" aria-labelledby="hero-title">
-  <div class="wrap flex flex-col items-center pb-20 pt-16 text-center md:pb-28 md:pt-24">
-    <div class="hero-in" style="--d:0s"><Avatar size={56} /></div>
-
-    <h1 id="hero-title" class="hero-title mt-7">
-      {words.map((w, i) => (<><span class="w" style={`--d:${0.08 + i * 0.055}s`}>{w}</span>{i < words.length - 1 ? ' ' : ''}</>))}
-    </h1>
-
-    <p class="hero-in lead mx-auto mt-6 max-w-[34rem]" style="--d:.55s">{h.sub}</p>
-
-    <div class="hero-in mt-9 flex flex-wrap items-center justify-center gap-3" style="--d:.65s">
-      <a href="#kontakt" class="btn btn-dark">
-        {h.ctaContact}
-        <svg class="arr" width="16" height="12" viewBox="0 0 16 12" aria-hidden="true"><path d="M1 6h13M9.5 1.5 14 6l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<section class="hero" aria-labelledby="hero-title">
+  <div class="wrap grid items-center gap-14 pb-16 pt-12 lg:grid-cols-[1.08fr_1fr] lg:gap-6 lg:pb-20 lg:pt-14">
+    <div>
+      <p class="pill up" style="--d:0s"><b>{h.pillStrong}</b>{h.pill}</p>
+      <Words as="h1" id="hero-title" class="h1 mt-8" text={h.title} />
+      <p class="lead up mt-7 max-w-[30rem]" style="--d:.5s">{h.sub}</p>
+      <div class="up mt-9 flex flex-wrap gap-2.5" style="--d:.6s">
+        <a href="#radovi" class="btn btn-line">{h.ctaWork}</a>
+        <a href="#kontakt" class="btn btn-dark">{h.ctaContact}</a>
+      </div>
+      <a href="#sertifikat" class="proof up mt-9" style="--d:.7s">
+        <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path d="m15 1.500 3.500 2.600 4.400-.2 1.200 4.200 3.700 2.400L26.300 15l1.500 4.500-3.700 2.400-1.200 4.200-4.400-.2L15 28.500l-3.500-2.600-4.400.2-1.200-4.200-3.700-2.400L3.700 15l-1.500-4.500 3.700-2.400 1.200-4.200 4.400.2Z" fill="var(--color-accent)"/><path d="m10 15.300 3.500 3.400 6.700-7" fill="none" stroke="#fff" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span class="rule" aria-hidden="true"></span>
+        <span>{h.proof}</span>
       </a>
-      <a href="#agent" class="btn btn-line">{h.ctaWork}</a>
     </div>
 
-    <a href="#sertifikat" class="hero-in badge mt-10" style="--d:.78s">
-      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="8" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="m5.6 9.2 2.2 2.2 4.6-4.8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      <span>{h.badge}</span>
-    </a>
+    <div class="scene up" style="--d:.25s" role="img" aria-label={h.phoneAlt} data-stack>
+      <div class="glow" aria-hidden="true"></div>
+      <div class="phone" aria-hidden="true">
+        <div class="screen">
+          <div class="bar"><span>9:41</span><i></i><svg width="44" height="12" viewBox="0 0 44 12" fill="currentColor"><rect x="0" y="7" width="2.600" height="4" rx=".8"/><rect x="4" y="5" width="2.600" height="6" rx=".8"/><rect x="8" y="3" width="2.600" height="8" rx=".8"/><rect x="12" y="1" width="2.600" height="10" rx=".8"/><rect x="21" y="1.500" width="19" height="9.500" rx="3"/><rect x="41" y="4.500" width="1.800" height="3.500" rx=".9"/></svg></div>
+          <p class="date">{h.lockDate}</p>
+          <p class="time">9:41</p>
+        </div>
+      </div>
+      <div class="stack" aria-hidden="true">
+        {h.notes.map((n, i) => (
+          <div class="n" data-slot={i}>
+            <span class:list={['ni', n.kind]}><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round" set:html={ic[n.kind]} /></span>
+            <span class="nb"><span class="nt"><b>{n.t}</b><em>{n.at}</em></span><span class="nd">{n.d}</span></span>
+          </div>
+        ))}
+      </div>
+      <p class="cap">{h.example}</p>
+    </div>
   </div>
 </section>
 
 <style>
-  .hero-title {
-    font-size: clamp(2.5rem, 6.4vw, 4.6rem);
-    line-height: 1.02;
-    letter-spacing: -0.04em;
-    font-weight: 500;
-    max-width: 14ch;
-  }
-  :global(html[lang="en"]) .hero-title { max-width: 15ch; }
-  .badge {
-    display: inline-flex; align-items: center; gap: 0.55rem; padding: 0.45rem 0.85rem 0.45rem 0.6rem;
-    border: 1px solid var(--color-line); border-radius: 999px; background: var(--color-surface);
-    font-size: 0.88rem; color: var(--color-mute); text-decoration: none; transition: border-color 0.2s, color 0.2s;
-  }
-  .badge svg { color: var(--color-accent); flex: none; }
-  .badge:hover { color: var(--color-ink); border-color: rgb(14 14 18 / 0.2); }
+  .hero { overflow: clip; }
+  .hero :global(.h1) { font-size: clamp(2.9rem, 5.700vw, 4.900rem); line-height: 1; letter-spacing: -0.065em; max-width: 11.5ch; }
+  .hero :global(.h1 em) { font-family: var(--font-serif); font-style: italic; letter-spacing: -0.055em; }
+  .hero .lead { color: #6d6d73; }
+  .proof { display: inline-flex; align-items: center; gap: 0.8rem; color: var(--color-ink); text-decoration: none; }
+  .proof:hover span:last-child { text-decoration: underline; text-decoration-color: rgb(26 26 26 / 0.3); }
+  .rule { width: 1px; height: 1.600rem; background: rgb(26 26 26 / 0.12); }
 
-  /* Reči ulaze jedna po jedna: zamućenje, pomak, providnost (kao na referenci). */
+  .scene { position: relative; width: min(100%, 30rem); height: 37rem; margin-inline: auto; }
+  .glow { position: absolute; inset: 2% 12% 0; background: radial-gradient(45% 32% at 62% 12%, rgb(122 69 245 / 0.42), transparent 75%), radial-gradient(40% 45% at 90% 45%, rgb(122 69 245 / 0.22), transparent 75%), radial-gradient(48% 30% at 15% 88%, rgb(122 69 245 / 0.4), transparent 75%); filter: blur(28px); }
+  .phone {
+    position: absolute; inset: 0 auto auto 50%; width: 17.200rem; height: 35.200rem; transform: translateX(-50%); padding: 0.500rem; border-radius: 3.100rem;
+    background: #08080c; box-shadow: 0 0 0 2px #8d8a92, 0 0 0 3.500px #d9d5dc, 0 0 0 4.500px #6f6c75, 0 40px 60px -36px rgb(60 20 150 / 0.65);
+  }
+  .screen {
+    position: relative; height: 100%; overflow: hidden; border-radius: 2.650rem; color: #fff; text-align: center;
+    background:
+      radial-gradient(130% 34% at 50% 53%, transparent 62%, rgb(214 196 255 / 0.55) 68%, transparent 76%),
+      radial-gradient(130% 44% at 50% 6%, transparent 70%, rgb(190 160 255 / 0.5) 82%, transparent 92%),
+      radial-gradient(90% 36% at 50% 0%, #b69bff, transparent 100%),
+      radial-gradient(90% 40% at 50% 104%, #c4aeff, transparent 100%),
+      linear-gradient(180deg, #6b35ea 0%, #3a11a8 38%, #1d0763 60%, #6a3df0 100%);
+  }
+  .bar { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; padding: 0.650rem 1.200rem 0; font-size: 0.780rem; font-weight: 600; }
+  .bar i { width: 4.800rem; height: 1.350rem; border-radius: 1rem; background: #08080c; }
+  .bar svg { justify-self: end; }
+  .date { margin-top: 3.300rem; font-size: 0.950rem; font-weight: 500; }
+  .time { font-size: 4.700rem; line-height: 1; font-weight: 600; letter-spacing: -0.04em; color: #f1eaff; }
+
+  .stack { position: absolute; inset: 0; }
+  .n {
+    --s: 1; --y: 0rem;
+    position: absolute; top: 0; left: 50%; width: 30rem; display: flex; align-items: center; gap: 1.100rem; padding: 1rem 1.300rem 1rem 1.100rem; border-radius: 1.700rem;
+    background: rgb(28 24 38 / 0.9); color: #fff; transform-origin: 50% 0; transform: translate(-50%, var(--y)) scale(var(--s));
+    box-shadow: 0 24px 40px -26px rgb(20 8 60 / 0.8);
+  }
+  .ni { display: grid; place-items: center; flex: none; width: 3.200rem; height: 3.200rem; border-radius: 0.900rem; background: #fff; color: var(--color-accent); }
+  .ni.bag { color: #14804a; } .ni.chat { background: var(--color-accent); color: #fff; }
+  .nb { flex: 1; min-width: 0; }
+  .nt { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; font-size: 1.180rem; }
+  .nt b { font-weight: 600; } .nt em { font-style: normal; font-size: 0.850rem; opacity: 0.75; }
+  .nd { display: block; margin-top: 0.100rem; font-size: 1rem; line-height: 1.350; color: rgb(255 255 255 / 0.82); }
+  .n[data-slot="0"] { --y: 14.400rem; --s: 0.520; }
+  .n[data-slot="1"] { --y: 18.100rem; --s: 0.520; }
+  .n[data-slot="2"] { --y: 21.900rem; --s: 0.600; }
+  .n[data-slot="3"] { --y: 26.300rem; --s: 1; }
+  .n[data-slot="4"] { --y: 31rem; --s: 0.900; opacity: 0; }
+  .n[data-slot="5"] { --y: 11.500rem; --s: 0.480; opacity: 0; }
+  .cap { position: absolute; left: 0; right: 0; bottom: -0.700rem; text-align: center; font-size: 0.850rem; color: var(--color-faint); }
+
+  @media (max-width: 40rem) {
+    .scene { height: 34.500rem; }
+    .phone { width: 15.400rem; height: 32rem; }
+    .n { width: 27rem; }
+    .n[data-slot="0"] { --y: 13.600rem; --s: 0.520; } .n[data-slot="1"] { --y: 17.200rem; --s: 0.520; }
+    .n[data-slot="2"] { --y: 20.900rem; --s: 0.600; } .n[data-slot="3"] { --y: 25rem; --s: 0.790; }
+  }
   @media (prefers-reduced-motion: no-preference) {
-    :global(html.js) .w { display: inline-block; }
-    :global(html.js) .w, :global(html.js) .hero-in {
-      animation: word-in 0.9s var(--ease-soft) both;
-      animation-delay: var(--d, 0s);
-    }
+    .n { transition: transform 1s var(--ease-out-expo), opacity 0.6s; }
+    :global(html.js) .up { animation: up 0.95s var(--ease-soft) both; animation-delay: var(--d, 0s); }
   }
-  @keyframes word-in {
-    from { opacity: 0; filter: blur(6px); transform: translateY(12px); }
-    to { opacity: 1; filter: blur(0); transform: none; }
-  }
+  @keyframes up { from { opacity: 0; filter: blur(8px); transform: translateY(18px); } to { opacity: 1; filter: blur(0); transform: none; } }
 </style>
+
+<script>
+  // Obaveštenja: na svake 3 s stiže novo, ostala se pomere naviše. Radi samo dok se telefon vidi.
+  const scene = document.querySelector<HTMLElement>('[data-stack]');
+  if (scene && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const ns = [...scene.querySelectorAll<HTMLElement>('.n')];
+    let k = 0, timer: number | undefined;
+    const step = () => { k++; ns.forEach((n, i) => { n.dataset.slot = String((((i - k) % ns.length) + ns.length) % ns.length); }); };
+    new IntersectionObserver(([e]) => { clearInterval(timer); if (e.isIntersecting) timer = window.setInterval(step, 3000); }).observe(scene);
+  }
+</script>

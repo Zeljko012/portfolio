@@ -2,7 +2,7 @@
 import { withBase } from '../lib/base';
 import type { Dict } from '../i18n/sr';
 import { site } from '../site';
-import Avatar from './Avatar.astro';
+import Words from './Words.astro';
 interface Props { t: Dict }
 const { t } = Astro.props;
 const c = t.contact;
@@ -19,8 +19,7 @@ const direct = [
   <div class="wrap">
     <div class="panel" data-reveal>
       <div class="mx-auto flex max-w-[40rem] flex-col items-center text-center">
-        <Avatar size={64} />
-        <h2 id="contact-title" class="h2 mt-6">{c.title}</h2>
+        <Words text={c.title} id="contact-title" class="h2" />
         <p class="lead mt-4">{c.lead}</p>
       </div>
 
@@ -46,7 +45,7 @@ const direct = [
         </div>
         <div class="mt-4 flex flex-col-reverse items-center gap-4 sm:flex-row sm:justify-between">
           <p class="status text-[0.95rem]" role="status" aria-live="polite" data-status></p>
-          <button type="submit" class="btn btn-dark w-full shrink-0 sm:w-auto" data-submit>
+          <button type="submit" class="btn btn-accent w-full shrink-0 sm:w-auto" data-submit>
             <span data-label>{c.send}</span>
             <svg class="arr" width="16" height="12" viewBox="0 0 16 12" aria-hidden="true"><path d="M1 6h13M9.5 1.5 14 6l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </button>
@@ -71,16 +70,10 @@ const direct = [
 </section>
 
 <style>
-  .panel {
-    position: relative; overflow: hidden; padding: 3.5rem 1.25rem 2.5rem; border-radius: 1.75rem;
-    border: 1px solid rgb(74 64 212 / 0.14);
-    background:
-      radial-gradient(60% 45% at 50% 0%, rgb(255 255 255 / 0.95), transparent 75%),
-      linear-gradient(175deg, #f3f2ff 0%, #e4e1fd 55%, #dcd8fb 100%);
-  }
-  @media (min-width: 48rem) { .panel { padding: 4.5rem 3rem 3rem; } }
-  .field { display: block; padding: 0.7rem 0.95rem 0.5rem; border-radius: 0.85rem; background: #fff; border: 1px solid var(--color-line); text-align: left; transition: border-color 0.2s, box-shadow 0.2s; }
-  .field:focus-within { border-color: var(--color-accent); box-shadow: 0 0 0 3px rgb(74 64 212 / 0.15); }
+  .panel { position: relative; overflow: hidden; padding: 4rem 1.250rem 2rem; border-radius: 2rem; background: #fff; }
+  @media (min-width: 48rem) { .panel { padding: 6rem 3rem 3rem; } }
+  .field { display: block; padding: 0.7rem 0.95rem 0.5rem; border-radius: 0.850rem; background: #f7f7f7; border: 1px solid transparent; text-align: left; transition: border-color 0.2s, box-shadow 0.2s; }
+  .field:focus-within { border-color: var(--color-accent); box-shadow: 0 0 0 3px rgb(122 69 245 / 0.15); }
   .lbl { display: block; font-size: 0.8rem; color: var(--color-mute); }
   .field input, .field textarea { display: block; width: 100%; margin-top: 0.15rem; padding: 0.15rem 0 0.25rem; background: transparent; border: 0; outline: none; font-size: 1.02rem; color: var(--color-ink); resize: vertical; }
   .field textarea::placeholder { color: #6e6e79; }
@@ -90,8 +83,8 @@ const direct = [
   .status[data-kind="ok"] { color: #1f7a45; font-weight: 500; }
   .status[data-kind="err"] { color: #b42318; }
   .btn[disabled] { opacity: 0.6; cursor: progress; }
-  .dl { display: flex; flex-direction: column; min-width: 0; padding: 0.75rem 1rem; border-radius: 0.85rem; background: rgb(255 255 255 / 0.75); border: 1px solid rgb(255 255 255 / 0.9); text-decoration: none; color: var(--color-ink); transition: background-color 0.2s, border-color 0.2s; }
-  .dl:hover { background: #fff; border-color: rgb(74 64 212 / 0.25); }
+  .dl { display: flex; flex-direction: column; min-width: 0; padding: 0.75rem 1rem; border-radius: 0.85rem; background: #f7f7f7; border: 1px solid transparent; text-decoration: none; color: var(--color-ink); transition: background-color 0.2s, border-color 0.2s; }
+  .dl:hover { border-color: rgb(122 69 245 / 0.4); }
 </style>
 
 <script>

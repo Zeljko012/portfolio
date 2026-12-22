@@ -20,22 +20,61 @@ export const sr = {
     who: 'Za koga',
     process: 'Kako radim',
     services: 'Usluge',
+    prices: 'Cene',
     contact: 'Kontakt',
     menu: 'Meni',
     close: 'Zatvori',
     langSwitch: 'Promeni jezik na engleski',
   },
 
+  // *reč* u naslovu = kurziv (serif).
   hero: {
-    title: 'Pravim AI asistente i sajtove za male firme.',
+    title: 'Pravim AI asistente i sajtove za *male firme*',
     sub: 'Asistent koji odgovara kupcima i zakazuje termine 24 sata dnevno, i sajt koji prodaje.',
     ctaContact: 'Pošaljite upit',
-    ctaWork: 'Pogledajte agenta',
-    badge: 'Agent Games 2026: sertifikat i preporuka direktora Agentplace-a',
+    ctaWork: 'Pogledajte radove',
+    pillStrong: '72 sata',
+    pill: 'od ideje do objavljenog agenta',
+    proof: 'Preporuka direktora Agentplace-a',
+    phoneAlt: 'Primer obaveštenja koja vlasniku firme stižu na telefon: novi termini, rezervacije i porudžbine',
+    lockDate: 'Petak, 18. decembar',
+    example: 'Primer obaveštenja',
+    notes: [
+      { kind: 'cal', t: 'Novi termin', d: 'Gel lak, petak u 14:00. Jelena P.', at: '9:12' },
+      { kind: 'bag', t: 'Nova porudžbina', d: 'Plaćanje pouzećem. Potvrda je poslata kupcu.', at: '9:20' },
+      { kind: 'cal', t: 'Nova rezervacija', d: 'Sto za 6 osoba, subota u 20:00. Petrović.', at: '9:31' },
+      { kind: 'chat', t: 'Agent je odgovorio', d: 'Zakazan tretman lica, četvrtak u 17:00. Ana M.', at: '9:41' },
+      { kind: 'cal', t: 'Novi termin', d: 'Šišanje i brada, subota u 10:30. Marko S.', at: '9:48' },
+      { kind: 'bag', t: 'Nova porudžbina', d: 'Dve vaze, plaćanje pouzećem. Spremno za pakovanje.', at: '9:55' },
+    ],
+  },
+
+  tools: { title: 'Alati sa kojima radim' },
+
+  offer: {
+    pill: 'Šta pravim',
+    title: 'Sve što radi umesto vas dok vi *radite*',
+    lead: 'Agent odgovara i zakazuje, sajt prodaje, a porudžbine stižu na telefon.',
+    chat: { t: 'AI asistent', d: 'Odgovara kupcima na sajtu ili Instagramu, u bilo koje doba dana.', q: 'Radite li subotom?', a: 'Radimo, od 9 do 15 h. Da vam zakažem termin?', small: 'Novi kontakt', smallD: 'Upisan u Google Sheets' },
+    cal: { t: 'Zakazivanje termina', d: 'Kupac bira slobodan termin, a potvrda mu stiže mejlom.', month: 'Decembar', days: ['Po', 'Ut', 'Sr', 'Če', 'Pe', 'Su', 'Ne'], small: 'Zakazano', smallD: 'Petak u 14:00' },
+    site: { t: 'Sajt ili online prodavnica', d: 'Brz sajt sa cenama i porudžbinama, bez mesečne pretplate na platformu.', small: 'Nova porudžbina', smallD: 'Plaćanje pouzećem', alt: 'Početna strana prodavnice Lumora' },
+    app: { t: 'Aplikacija za porudžbine', d: 'Od porudžbine do naplate, na telefonu. Koriste je obe prodavnice.', list: 'Porudžbine', rows: ['Pakovanje', 'Kurir', 'Naplaćeno'], order: 'Porudžbina', small: 'Nalepnica', smallD: 'Spremna u PDF-u' },
+  },
+
+  stats: {
+    title: 'Provereno u praksi',
+    lead: 'Brojke sa hakatona Agent Games i iz moje prodavnice Lumora.',
+    items: [
+      { v: '72 h', l: 'za kompletan, javno objavljen agent' },
+      { v: '118 / 427', l: 'završenih agenata od prijavljenih učesnika, moj je među njima' },
+      { v: '≈44', l: 'porudžbine mesečno u prodavnici Lumora' },
+    ],
   },
 
   work: {
-    title: 'Radovi',
+    title: 'Sajtovi i alati koje sam *napravio*',
+    pill: 'Radovi',
+    lead: 'Prodavnice koje rade, aplikacija koju koriste i alati koje gradim.',
     pause: 'Pauziraj automatsko listanje',
     play: 'Pokreni automatsko listanje',
     visit: 'Pogledajte sajt',
@@ -88,8 +127,8 @@ export const sr = {
   },
 
   agent: {
-    title: 'Agent koji odgovara kupcima.',
-    titleSoft: 'I zakazuje termine umesto vas.',
+    title: 'Agent koji odgovara i *zakazuje*',
+    pill: 'Agent sa hakatona',
     lead: 'AI vodič za izbor dušeka za Harvest Green Mattress. Napravljen za 72 sata na hakatonu Agent Games: Main Street Edition (Agentplace), decembar 2026, kategorija Mattress & Sleep.',
     rows: [
       { t: 'Preporučuje pravi proizvod.', d: 'Sa stvarnim cenama i iskrenim poređenjem.' },
@@ -114,8 +153,8 @@ export const sr = {
   },
 
   who: {
-    title: 'Za koga pravim agente i sajtove.',
-    titleSoft: 'Za svaku firmu koja zakazuje ili prodaje.',
+    title: 'Za svaku firmu koja zakazuje ili *prodaje*',
+    pill: 'Za koga',
     lead: 'Agent odgovara na pitanja koja kupci najčešće postavljaju i zakazuje termin. Sajt pokazuje usluge, cene i prima porudžbine. Izaberite delatnost i pogledajte šta vam stiže na telefon.',
     example: 'Primer',
     agentLabel: 'Agent',
@@ -200,23 +239,21 @@ export const sr = {
   },
 
   process: {
-    title: 'Kako radim',
-    of: 'od',
+    title: 'Kako *radim*',
+    pill: 'Proces',
+    lead: 'Četiri koraka, a demo vidite pre bilo kakve obaveze.',
     steps: [
       { name: 'Kratak razgovor.', detail: 'Pričamo o vašoj firmi i šta kupci najčešće pitaju.' },
       { name: 'Besplatan demo.', detail: 'Pravim demo za vašu firmu, da vidite kako radi pre bilo kakve obaveze.' },
       { name: 'Izrada.', detail: 'Pravim asistenta ili sajt i povezujem ga sa alatima koje već koristite.' },
       { name: 'Puštanje u rad i održavanje.', detail: 'Pokrećemo, pratim kako radi i menjam šta treba.' },
     ],
-    // Ilustracije uz korake (primer firme, nije stvarni klijent).
-    v1: { app: 'Poruke', from: 'Salon Bella', subject: 'Upit', time: '09:12', text: 'Hoćemo da klijentkinje mogu same da zakažu termin, i preko Instagrama. Kako to izgleda?' },
-    v2: { label: 'Demo · Salon Bella', q: 'Imate li termin za manikir u petak?', a: 'Imamo u 14:00 i 16:30. Koji vam odgovara?', btn: 'Isprobajte demo' },
-    v3: { agent: 'Vaš agent', tools: ['Google Sheets', 'Cal.com', 'Gmail', 'Instagram'] },
-    v4: { from: 'Salon Bella', q: 'Možeš li da dodaš novi tretman, depilaciju voskom?', a: 'Dodato. Agent već zna cenu i trajanje.' },
   },
 
   cert: {
-    title: 'Sertifikat i preporuka',
+    title: 'Preporuka sa *hakatona*',
+    pill: 'Preporuka',
+    lead: 'Sertifikat i pismo preporuke sa takmičenja Agent Games: Main Street Edition.',
     quote:
       'Shipping a complete, public product in 72 hours takes focus, sound judgment about scope, and the ability to turn a real customer problem into something people can actually use. Željko demonstrated all three.',
     quoteBy: 'Uladzislau Yanchanka',
@@ -233,8 +270,9 @@ export const sr = {
   },
 
   services: {
-    title: 'Cenu znate pre početka.',
-    titleSoft: 'Ponuda stiže za 24 sata.',
+    title: 'Cenu znate pre *početka*',
+    pill: 'Cene',
+    lead: 'Ponuda sa tačnim iznosom stiže za 24 sata.',
     price: 'Po dogovoru',
     priceNote: 'Tačan iznos piše u ponudi',
     cta: 'Zatražite ponudu',
@@ -259,7 +297,13 @@ export const sr = {
   },
 
   about: {
-    title: 'O meni',
+    title: 'Ko stoji iza *svega*',
+    pill: 'O meni',
+    lead: 'Radim sam, pa od prvog poziva do održavanja pričate sa mnom.',
+    role: 'AI asistenti i sajtovi',
+    salesT: 'Godine u prodaji',
+    salesBrands: ['Sport Vision', 'Renault', 'Dacia'],
+    write: 'Pišite mi',
     text: [
       'Pravim online prodavnice, AI asistente i alate koji olakšavaju posao malim firmama. Imam i svoju online prodavnicu, pa znam šta vlasniku zaista treba.',
       'Pre programiranja sam godinama radio u prodaji (Sport Vision, Renault i Dacia), pa razumem šta kupac pita pre nego što kupi, i tako pravim agente.',
@@ -269,8 +313,9 @@ export const sr = {
   },
 
   faq: {
-    title: 'Imate pitanje?',
-    titleSoft: 'Odgovor je verovatno ovde.',
+    title: 'Česta *pitanja*',
+    pill: 'Pitanja',
+    lead: 'Ako odgovora nema ovde, pišite mi i javljam se za 24 sata.',
     items: [
       { q: 'Koliko košta?', a: 'Zavisi od toga šta vam treba. Napišite par reči o firmi i za 24 sata dobijate ponudu sa tačnim iznosom.' },
       { q: 'Mogu li prvo da vidim kako radi?', a: 'Da. Pravim besplatan demo za vašu firmu, da vidite kako radi pre bilo kakve obaveze.' },
@@ -281,7 +326,7 @@ export const sr = {
   },
 
   contact: {
-    title: 'Treba vam agent ili sajt?',
+    title: 'Spremni za svog *agenta?*',
     lead: 'Napišite par reči o vašoj firmi. Odgovaram lično, u roku od 24 sata.',
     name: 'Ime',
     reach: 'Mejl ili telefon',

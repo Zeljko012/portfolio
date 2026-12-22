@@ -1,0 +1,89 @@
+---
+import { Image } from 'astro:assets';
+import type { Dict } from '../i18n/sr';
+import SectionHead from './SectionHead.astro';
+import lumora from '../assets/img/site-lumora.png';
+interface Props { t: Dict }
+const { t } = Astro.props;
+const o = t.offer;
+const booked = [9, 11, 12, 16, 18];
+const ok = '<svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="9" fill="#dff3e7"/><path d="m5.400 9.300 2.400 2.400 4.800-5" fill="none" stroke="#14804a" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+---
+<section id="usluge" class="sec" aria-labelledby="offer-title">
+  <div class="wrap">
+    <SectionHead pill={o.pill} title={o.title} lead={o.lead} id="offer-title" icon="grid" />
+    <div class="mt-14 grid gap-5 md:grid-cols-2 md:gap-6">
+      <article class="card svc" data-reveal>
+        <div class="vis" aria-hidden="true">
+          <div class="big chat"><p class="me">{o.chat.q}</p><p class="bot">{o.chat.a}</p></div>
+          <div class="small"><Fragment set:html={ok} /><b>{o.chat.small}</b><span>{o.chat.smallD}</span></div>
+        </div>
+        <h3>{o.chat.t}</h3><p class="d">{o.chat.d}</p>
+      </article>
+      <article class="card svc" data-reveal style="--d:.08s">
+        <div class="vis" aria-hidden="true">
+          <div class="big cal"><p class="m">{o.cal.month}</p><div class="g">{o.cal.days.map((d) => <i class="wd">{d}</i>)}<i class="off"></i>{Array.from({ length: 20 }, (_, k) => <i class:list={[booked.includes(k + 1) && 'bk', k + 1 === 18 && 'on']}>{k + 1}</i>)}</div></div>
+          <div class="small"><Fragment set:html={ok} /><b>{o.cal.small}</b><span>{o.cal.smallD}</span></div>
+        </div>
+        <h3>{o.cal.t}</h3><p class="d">{o.cal.d}</p>
+      </article>
+      <article class="card svc" data-reveal>
+        <div class="vis">
+          <div class="big site"><div class="tb" aria-hidden="true"><i></i><i></i><i></i></div><Image src={lumora} alt={o.site.alt} widths={[480, 860]} sizes="(min-width: 768px) 26rem, 80vw" /></div>
+          <div class="small" aria-hidden="true"><Fragment set:html={ok} /><b>{o.site.small}</b><span>{o.site.smallD}</span></div>
+        </div>
+        <h3>{o.site.t}</h3><p class="d">{o.site.d}</p>
+      </article>
+      <article class="card svc" data-reveal style="--d:.08s">
+        <div class="vis" aria-hidden="true">
+          <div class="big app"><p class="m">{o.app.list}</p>{o.app.rows.map((r, i) => <p class="r"><span>{o.app.order} {i + 1}</span><em class={`s${i}`}>{r}</em></p>)}</div>
+          <div class="small"><Fragment set:html={ok} /><b>{o.app.small}</b><span>{o.app.smallD}</span></div>
+        </div>
+        <h3>{o.app.t}</h3><p class="d">{o.app.d}</p>
+      </article>
+    </div>
+
+    <div class="card trust mt-6" data-reveal>
+      <div class="px-3 py-4 lg:self-center lg:px-8">
+        <h3 class="text-[2rem] leading-tight tracking-[-0.05em]">{t.stats.title}</h3>
+        <p class="mt-3 text-mute">{t.stats.lead}</p>
+      </div>
+      {t.stats.items.map((s) => (<div class="st"><p class="v">{s.v}</p><p class="mt-auto text-[0.950rem] leading-snug text-mute">{s.l}</p></div>))}
+    </div>
+  </div>
+</section>
+<style>
+  .svc { padding: 0.900rem 0.900rem 2rem; overflow: hidden; }
+  .svc h3 { padding-inline: 1.500rem; font-size: 1.500rem; line-height: 1.300; letter-spacing: -0.04em; }
+  .d { padding-inline: 1.500rem; margin-top: 0.500rem; max-width: 32rem; color: var(--color-mute); }
+  .vis { position: relative; height: 20rem; margin-bottom: 1.400rem; }
+  .big { position: absolute; left: 0; top: 0; width: 82%; height: 17.500rem; overflow: hidden; border: 1px solid var(--color-line); border-radius: 1.500rem; background: #fff; }
+  .small {
+    position: absolute; right: 0; bottom: 0; display: grid; grid-template-columns: auto 1fr; column-gap: 0.600rem; align-items: center; min-width: 13.500rem; padding: 1rem 1.200rem; border-radius: 1.200rem;
+    background: #fff; border: 1px solid var(--color-line); box-shadow: 0 22px 36px -24px rgb(26 26 26 / 0.35); transition: transform 0.6s var(--ease-out-expo);
+  }
+  .svc:hover .small { transform: translate(-6px, -8px); }
+  .small b { font-weight: 500; } .small span { grid-column: 2; font-size: 0.900rem; line-height: 1.300; color: var(--color-mute); }
+  .chat { display: flex; flex-direction: column; justify-content: center; gap: 0.700rem; padding: 1.500rem; background: linear-gradient(160deg, #fff 30%, #eee6ff); }
+  .chat p { max-width: 82%; padding: 0.700rem 1rem; border-radius: 1.200rem; line-height: 1.400; }
+  .me { align-self: flex-end; background: var(--color-accent); color: #fff; border-bottom-right-radius: 0.350rem !important; }
+  .bot { background: #f3f3f5; border-bottom-left-radius: 0.350rem !important; }
+  .cal, .app { padding: 1.500rem; }
+  .m { font-size: 1.350rem; letter-spacing: -0.04em; }
+  .g { display: grid; grid-template-columns: repeat(7, 1fr); gap: 0.400rem; margin-top: 0.800rem; }
+  .g i { display: grid; place-items: center; height: 2.350rem; border-radius: 0.700rem; font-style: normal; font-size: 0.900rem; background: #f7f7f8; }
+  .g .off { background: none; }
+  .g .wd { height: 1.500rem; background: none; font-size: 0.780rem; color: var(--color-faint); }
+  .g .bk { background: var(--color-lav); color: var(--color-accent-deep); } .g .on { background: var(--color-accent); color: #fff; }
+  .tb { display: flex; gap: 0.350rem; padding: 0.700rem 0.900rem; border-bottom: 1px solid var(--color-line); } .tb i { width: 0.600rem; height: 0.600rem; border-radius: 50%; background: #dedee2; }
+  .site :global(img) { display: block; width: 100%; height: calc(100% - 2rem); object-fit: cover; object-position: 0 0; }
+  .r { display: flex; justify-content: space-between; align-items: center; padding: 0.850rem 0; border-bottom: 1px solid var(--color-line); }
+  .m + .r { margin-top: 0.500rem; }
+  .r em { font-style: normal; font-size: 0.850rem; padding: 0.150rem 0.700rem; border-radius: 999px; }
+  .s0 { background: #fdf0dc; color: #875200; } .s1 { background: var(--color-lav); color: var(--color-accent-deep); } .s2 { background: #dff3e7; color: #0f6b3c; }
+
+  .trust { display: grid; gap: 1.100rem; padding: 1.300rem; }
+  .st { display: flex; flex-direction: column; min-height: 12rem; padding: 1.700rem 1.600rem; border-radius: 1.250rem; background: #f7f7f7; }
+  .v { font-size: 2.700rem; line-height: 1.100; letter-spacing: -0.06em; white-space: nowrap; }
+  @media (min-width: 64rem) { .trust { grid-template-columns: 1.500fr 1fr 1fr 1fr; } }
+</style>

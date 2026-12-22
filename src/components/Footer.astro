@@ -1,20 +1,21 @@
 ---
 import { withBase } from '../lib/base';
 import type { Dict } from '../i18n/sr';
+import Mark from './Mark.astro';
 import { site } from '../site';
 interface Props { t: Dict }
 const { t } = Astro.props;
 const f = t.footer;
 const cols = [
   { title: f.colWork, links: [{ l: t.nav.work, h: '#radovi' }, { l: t.nav.agent, h: '#agent' }, { l: t.nav.who, h: '#za-koga' }, { l: f.cert, h: '#sertifikat' }] },
-  { title: f.colCoop, links: [{ l: t.nav.process, h: '#kako-radim' }, { l: t.nav.services, h: '#usluge' }, { l: f.about, h: '#o-meni' }, { l: f.faq, h: '#pitanja' }] },
+  { title: f.colCoop, links: [{ l: t.nav.process, h: '#kako-radim' }, { l: t.nav.services, h: '#usluge' }, { l: t.nav.prices, h: '#cene' }, { l: f.about, h: '#o-meni' }, { l: f.faq, h: '#pitanja' }] },
   { title: f.colContact, links: [{ l: site.email, h: `mailto:${site.email}` }, { l: site.phoneDisplay, h: site.phoneHref }, { l: 'LinkedIn', h: site.linkedin }, { l: 'GitHub', h: site.github }] },
 ];
 ---
-<footer class="border-t border-line bg-surface">
+<footer class="">
   <div class="wrap grid gap-12 py-16 md:grid-cols-[1.3fr_2fr]">
     <div>
-      <p class="font-semibold tracking-[-0.03em]">Željko Prović.</p>
+      <p class="flex items-center gap-2 text-[1.200rem] font-semibold tracking-[-0.04em]"><Mark size={36} />Željko Prović</p>
       <p class="mt-3 max-w-[18rem] text-[1.35rem] font-medium leading-tight tracking-[-0.03em]">{f.tagline}</p>
     </div>
     <div class="grid grid-cols-2 gap-8 sm:grid-cols-3">

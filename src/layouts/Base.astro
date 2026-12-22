@@ -1,6 +1,7 @@
 ---
 import { withBase } from '../lib/base';
 import '../styles/global.css';
+import fontUrl from '../assets/fonts/inter-display.woff2?url';
 import type { Dict } from '../i18n/sr';
 import { site } from '../site';
 
@@ -52,8 +53,9 @@ const jsonLd = {
     <link rel="alternate" hreflang="sr" href={srUrl} />
     <link rel="alternate" hreflang="en" href={enUrl} />
     <link rel="alternate" hreflang="x-default" href={srUrl} />
+    <link rel="preload" as="font" type="font/woff2" href={fontUrl} crossorigin />
     <link rel="icon" type="image/svg+xml" href={withBase('/favicon.svg')} />
-    <meta name="theme-color" content="#fbfbfc" />
+    <meta name="theme-color" content="#f7f7f7" />
 
     <meta property="og:type" content="website" />
     <meta property="og:title" content={t.meta.title} />
@@ -71,8 +73,8 @@ const jsonLd = {
   <body>
     <slot />
     <script>
-      // Jedan posmatrač za sve ulaske sekcija ([data-reveal]) i pokretanje animacija ([data-inview]).
-      const els = document.querySelectorAll<HTMLElement>('[data-reveal],[data-inview]');
+      // Jedan posmatrač za sve ulaske sekcija ([data-reveal]) i pokretanje animacija ([data-inview], [data-words]).
+      const els = document.querySelectorAll<HTMLElement>('[data-reveal],[data-inview],[data-words]');
       if (!('IntersectionObserver' in window)) {
         els.forEach((el) => el.classList.add('in'));
       } else {

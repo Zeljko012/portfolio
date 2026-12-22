@@ -1,5 +1,6 @@
 ---
 import type { Dict } from '../i18n/sr';
+import SectionHead from './SectionHead.astro';
 interface Props { t: Dict }
 const { t } = Astro.props;
 const w = t.who;
@@ -7,12 +8,9 @@ const first = w.items[0];
 const appIcon = '<svg width="14" height="14" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9.5c0-3 2.4-5 6-5s6 2 6 5-2.4 5-6 5c-.9 0-1.8-.1-2.5-.4L3.5 15l.8-2.6C3.5 11.6 3 10.6 3 9.5Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>';
 const calIcon = '<svg width="14" height="14" viewBox="0 0 18 18" aria-hidden="true"><path d="M3.5 9.5 7.2 13 14.5 5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 ---
-<section id="za-koga" class="bg-surface py-24 md:py-32" aria-labelledby="who-title" data-who>
+<section id="za-koga" class="pb-8 md:pb-12" aria-labelledby="who-title" data-who>
   <div class="wrap">
-    <div class="max-w-[46rem]">
-      <h2 id="who-title" class="h2" data-reveal>{w.title}<span class="soft">{w.titleSoft}</span></h2>
-      <p class="lead mt-6 max-w-[38rem]" data-reveal style="--d:.08s">{w.lead}</p>
-    </div>
+    <SectionHead pill={w.pill} title={w.title} lead={w.lead} id="who-title" icon="chat" />
 
     <div class="mt-12 grid gap-10 lg:mt-16 lg:grid-cols-[1fr_minmax(0,30rem)] lg:gap-16">
       <div class="list" role="tablist" aria-label={w.title} data-reveal>
@@ -65,7 +63,7 @@ const calIcon = '<svg width="14" height="14" viewBox="0 0 18 18" aria-hidden="tr
   .list::-webkit-scrollbar { display: none; }
   .tab {
     position: relative; flex: none; display: flex; align-items: baseline; gap: 0.6rem; scroll-snap-align: start;
-    padding: 0.55rem 0.95rem; border-radius: 999px; border: 1px solid var(--color-line); background: var(--color-bg);
+    padding: 0.55rem 0.95rem; border-radius: 999px; border: 1px solid var(--color-line); background: #fff;
     font-size: 0.95rem; color: var(--color-mute); transition: color 0.3s, background-color 0.3s, border-color 0.3s;
   }
   .tab .num { display: none; }
@@ -87,16 +85,16 @@ const calIcon = '<svg width="14" height="14" viewBox="0 0 18 18" aria-hidden="tr
   }
 
   .stage {
-    padding: 2.25rem 1.25rem 1.5rem; border-radius: 1.75rem; border: 1px solid rgb(74 64 212 / 0.12);
-    background: radial-gradient(70% 50% at 50% 0%, rgb(255 255 255 / 0.9), transparent 70%), linear-gradient(165deg, #f4f3ff, #e3e0fc 65%, #d8d4fa);
+    padding: 2.25rem 1.25rem 1.5rem; border-radius: 2rem; border: 1px solid rgb(122 69 245 / 0.1);
+    background: radial-gradient(70% 50% at 50% 0%, rgb(255 255 255 / 0.9), transparent 70%), linear-gradient(165deg, #f7f3ff, #e6dbff 65%, #d3c0ff);
   }
   .lock {
     position: relative; width: min(100%, 19rem); height: 25rem; margin-inline: auto; padding: 3.2rem 0.8rem 1rem; overflow: hidden;
     border-radius: 2.7rem 2.7rem 0 0; border: 9px solid #17171c; border-bottom: 0;
     background:
-      radial-gradient(80% 60% at 30% 90%, #b9b2f6 0%, transparent 70%),
-      radial-gradient(70% 60% at 85% 70%, #f2c9e6 0%, transparent 70%),
-      linear-gradient(180deg, #8f87ec 0%, #c7c1f7 55%, #ece9fd 100%);
+      radial-gradient(80% 60% at 30% 90%, #b79bff 0%, transparent 70%),
+      radial-gradient(70% 60% at 85% 70%, #d9c4ff 0%, transparent 70%),
+      linear-gradient(180deg, #6b35ea 0%, #a883ff 55%, #e6dbff 100%);
     mask-image: linear-gradient(#000 82%, transparent);
   }
   .island { position: absolute; top: 0.55rem; left: 50%; width: 5.4rem; height: 1.5rem; border-radius: 1rem; background: #17171c; transform: translateX(-50%); }

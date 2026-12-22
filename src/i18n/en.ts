@@ -22,22 +22,61 @@ export const en: Dict = {
     who: 'Who it’s for',
     process: 'How I work',
     services: 'Services',
+    prices: 'Pricing',
     contact: 'Contact',
     menu: 'Menu',
     close: 'Close',
     langSwitch: 'Switch language to Serbian',
   },
 
+  // *word* in a title = italic serif.
   hero: {
-    title: 'I build AI assistants and websites for small businesses.',
+    title: 'AI assistants and websites for *small businesses*',
     sub: 'An assistant that answers customers and books appointments 24 hours a day, and a website that sells.',
     ctaContact: 'Send an inquiry',
-    ctaWork: 'See the agent',
-    badge: 'Agent Games 2026: certificate and a recommendation from the CEO of Agentplace',
+    ctaWork: 'See my work',
+    pillStrong: '72 hours',
+    pill: 'from idea to a published agent',
+    proof: 'Recommended by the CEO of Agentplace',
+    phoneAlt: 'Example notifications an owner gets on their phone: new appointments, reservations and orders',
+    lockDate: 'Friday, December 18',
+    example: 'Example notifications',
+    notes: [
+      { kind: 'cal', t: 'New appointment', d: 'Gel polish, Friday at 14:00. Jelena P.', at: '9:12' },
+      { kind: 'bag', t: 'New order', d: 'Cash on delivery. Confirmation sent to the customer.', at: '9:20' },
+      { kind: 'cal', t: 'New reservation', d: 'Table for 6, Saturday at 20:00. Petrović.', at: '9:31' },
+      { kind: 'chat', t: 'Agent replied', d: 'Facial booked, Thursday at 17:00. Ana M.', at: '9:41' },
+      { kind: 'cal', t: 'New appointment', d: 'Haircut and beard, Saturday at 10:30. Marko S.', at: '9:48' },
+      { kind: 'bag', t: 'New order', d: 'Two vases, cash on delivery. Ready to pack.', at: '9:55' },
+    ],
+  },
+
+  tools: { title: 'Tools I work with' },
+
+  offer: {
+    pill: 'What I build',
+    title: 'It works for you while you do your *work*',
+    lead: 'The agent answers and books, the website sells, and orders land on your phone.',
+    chat: { t: 'AI assistant', d: 'Answers customers on your website or Instagram, at any time of day.', q: 'Are you open on Saturday?', a: 'Yes, from 9 to 15 h. Shall I book you in?', small: 'New contact', smallD: 'Saved to Google Sheets' },
+    cal: { t: 'Appointment booking', d: 'The customer picks a free slot and gets a confirmation by email.', month: 'December', days: ['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su'], small: 'Booked', smallD: 'Friday at 14:00' },
+    site: { t: 'Website or online shop', d: 'A fast site with prices and orders, with no monthly platform subscription.', small: 'New order', smallD: 'Cash on delivery', alt: 'Home page of the Lumora shop' },
+    app: { t: 'Order app', d: 'From order to payment, on your phone. Both shops use it.', list: 'Orders', rows: ['Packing', 'Courier', 'Paid'], order: 'Order', small: 'Label', smallD: 'Ready as a PDF' },
+  },
+
+  stats: {
+    title: 'Proven in practice',
+    lead: 'Numbers from the Agent Games hackathon and my own shop, Lumora.',
+    items: [
+      { v: '72 h', l: 'for a complete, publicly released agent' },
+      { v: '118 / 427', l: 'agents finished out of registered participants, mine among them' },
+      { v: '≈44', l: 'orders a month in the Lumora shop' },
+    ],
   },
 
   work: {
-    title: 'Work',
+    title: 'Websites and tools I have *built*',
+    pill: 'Work',
+    lead: 'Live shops, an app they rely on, and tools in the making.',
     pause: 'Pause automatic scrolling',
     play: 'Resume automatic scrolling',
     visit: 'View the site',
@@ -90,8 +129,8 @@ export const en: Dict = {
   },
 
   agent: {
-    title: 'An agent that answers your customers.',
-    titleSoft: 'And books appointments for you.',
+    title: 'An agent that answers and *books*',
+    pill: 'Hackathon agent',
     lead: 'An AI mattress guide for Harvest Green Mattress. Built in 72 hours at the Agent Games: Main Street Edition hackathon (Agentplace), December 2026, Mattress & Sleep category.',
     rows: [
       { t: 'Recommends the right product.', d: 'With real prices and an honest comparison.' },
@@ -116,8 +155,8 @@ export const en: Dict = {
   },
 
   who: {
-    title: 'Who I build agents and websites for.',
-    titleSoft: 'Any business that books or sells.',
+    title: 'For any business that books or *sells*',
+    pill: 'Who it’s for',
     lead: 'The agent answers the questions customers ask most and books the appointment. The website shows your services and prices and takes orders. Pick a business type and see what lands on your phone.',
     example: 'Example',
     agentLabel: 'Agent',
@@ -202,22 +241,21 @@ export const en: Dict = {
   },
 
   process: {
-    title: 'How I work',
-    of: 'of',
+    title: 'How I *work*',
+    pill: 'Process',
+    lead: 'Four steps, and you see a demo before any commitment.',
     steps: [
       { name: 'A short call.', detail: 'We talk about your business and what customers ask most often.' },
       { name: 'A free demo.', detail: 'I build a demo for your business, so you see how it works before any commitment.' },
       { name: 'The build.', detail: 'I build the assistant or website and connect it to the tools you already use.' },
       { name: 'Launch and maintenance.', detail: 'We go live, I watch how it works and change what needs changing.' },
     ],
-    v1: { app: 'Messages', from: 'Salon Bella', subject: 'Inquiry', time: '09:12', text: 'We want clients to book on their own, on Instagram too. What would that look like?' },
-    v2: { label: 'Demo · Salon Bella', q: 'Do you have a manicure slot on Friday?', a: 'We have 14:00 and 16:30. Which suits you?', btn: 'Try the demo' },
-    v3: { agent: 'Your agent', tools: ['Google Sheets', 'Cal.com', 'Gmail', 'Instagram'] },
-    v4: { from: 'Salon Bella', q: 'Can you add a new treatment, waxing?', a: 'Added. The agent already knows the price and duration.' },
   },
 
   cert: {
-    title: 'Certificate and recommendation',
+    title: 'A recommendation from the *hackathon*',
+    pill: 'Recommendation',
+    lead: 'Certificate and letter of recommendation from Agent Games: Main Street Edition.',
     quote:
       'Shipping a complete, public product in 72 hours takes focus, sound judgment about scope, and the ability to turn a real customer problem into something people can actually use. Željko demonstrated all three.',
     quoteBy: 'Uladzislau Yanchanka',
@@ -233,8 +271,9 @@ export const en: Dict = {
   },
 
   services: {
-    title: 'You know the price before we start.',
-    titleSoft: 'A quote within 24 hours.',
+    title: 'You know the price before we *start*',
+    pill: 'Pricing',
+    lead: 'A quote with the exact amount arrives within 24 hours.',
     price: 'On request',
     priceNote: 'The exact amount is in the quote',
     cta: 'Request a quote',
@@ -259,7 +298,13 @@ export const en: Dict = {
   },
 
   about: {
-    title: 'About me',
+    title: 'Who is behind *it*',
+    pill: 'About me',
+    lead: 'I work alone, so from the first call to maintenance you talk to me.',
+    role: 'AI assistants and websites',
+    salesT: 'Years in sales',
+    salesBrands: ['Sport Vision', 'Renault', 'Dacia'],
+    write: 'Write to me',
     text: [
       'I build online shops, AI assistants and tools that make work easier for small businesses. I also run my own online shop, so I know what an owner really needs.',
       'Before programming I spent years in sales (Sport Vision, Renault and Dacia), so I understand what customers ask before they buy, and that is how I build agents.',
@@ -269,8 +314,9 @@ export const en: Dict = {
   },
 
   faq: {
-    title: 'Have a question?',
-    titleSoft: 'The answer is probably here.',
+    title: 'Common *questions*',
+    pill: 'Questions',
+    lead: 'If the answer is not here, write to me and I reply within 24 hours.',
     items: [
       { q: 'How much does it cost?', a: 'It depends on what you need. Write a few words about your business and within 24 hours you get a quote with the exact amount.' },
       { q: 'Can I see how it works first?', a: 'Yes. I build a free demo for your business, so you see how it works before any commitment.' },
@@ -281,7 +327,7 @@ export const en: Dict = {
   },
 
   contact: {
-    title: 'Need an agent or a website?',
+    title: 'Ready for your own *agent?*',
     lead: 'Write a few words about your business. I reply personally within 24 hours.',
     name: 'Name',
     reach: 'Email or phone',

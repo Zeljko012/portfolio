@@ -1,35 +1,34 @@
 # DESIGN.md: Željko Prović portfolio
 
-Svetla verzija rasporeda sa dusanzdravkovic.com (dizajn korišćen uz Dušanovu dozvolu). Belo i svetle lavanda nijanse, jedan indigo akcenat, telefoni kao glavni vizuali.
+Raspored i stil po uzoru na Framer šablon AdScale (adscale.framer.website), prilagođen AI asistentima i sajtovima za male firme. Kod, ilustracije, znak i tekst su sopstveni; ništa nije preuzeto iz šablona.
 
 ## Boje (`src/styles/global.css`, `@theme`)
 
 | Token | Vrednost | Upotreba |
 |---|---|---|
-| `bg` | `#fbfbfc` | pozadina strane |
-| `surface` | `#ffffff` | kartice, naizmenične sekcije |
-| `mist` | `#f3f3f6` | mehurići agenta, okviri koraka |
-| `ink` | `#0e0e12` | tekst, glavno dugme |
-| `mute` | `#5b5b66` | sporedni tekst (≥4.5:1 na beloj) |
-| `faint` | `#8a8a95` | drugi red naslova, sitne napomene (samo krupan tekst) |
-| `line` | `rgb(14 14 18 / .09)` | linije i ivice |
-| `accent` | `#4a40d4` | poruke kupca, ikone, istaknuti detalji |
-| lavanda paneli | `#f3f2ff → #dcd8fb` | pozadina telefona, kontakt panel, istaknuta usluga |
+| `bg` | `#f7f7f7` | pozadina strane i unutrašnje pločice |
+| `surface` | `#ffffff` | kartice |
+| `ink` | `#1a1a1a` | tekst, tamno dugme, tamni paneli |
+| `mute` | `#66666c` | sporedni tekst |
+| `accent` | `#7a45f5` | istaknuta dugmad, ikonice, telefon |
 
 ## Tipografija
 
-Switzer (Fontshare, self-hosted u `src/assets/fonts`, 400/500/600). Naslov 500, `letter-spacing: -0.04em`. Naslovi sekcija `.h2` u dva reda: drugi red `.soft` u `faint` boji. Font nema strelicu → i nerazdvojnu crticu, zato su strelice SVG.
+Inter (display rez, varijanta slova „a“ `cv11`) 400 za naslove, tesan razmak. Jedna reč u naslovu je Source Serif 4 kurziv: u `src/i18n` se piše između zvezdica, `*reč*`. Oba fonta su OFL, self-hosted i skraćena na srpska i engleska slova.
+
+## Oblik
+
+Kartice `2rem`, unutrašnje pločice `1.25rem`, dugmad `0.85rem`, oznake sekcija `.pill`.
 
 ## Pokret
 
-- Hero: reči ulaze jedna po jedna (zamućenje 6px + pomak 12px + providnost).
-- Sekcije: `[data-reveal]` isti efekat pri ulasku u ekran.
-- Radovi: beskonačna traka, pauza na hover/fokus i dugmetom.
-- Agent: razgovor u telefonu se odvija sam (kucanje, poruke, alati) dok je vidljiv, pa se ponavlja.
-- Za koga: delatnosti se smenjuju na 4.5 s; klik ili tastatura zaustavlja automatiku.
-- Sertifikat: prsten od crtica se okreće 140 s po krugu.
-- Sve iza `prefers-reduced-motion: no-preference` i `html.js`; bez toga je sav sadržaj odmah vidljiv.
+- Naslovi (`Words.astro`): reč po reč izlazi iz zamućenja.
+- Hero: na 3 s stiže novo obaveštenje, ostala se pomeraju naviše.
+- Proces: ljubičasti signal putuje linijama ka znaku.
+- Radovi: beskonačna traka; staje samo na dugme za pauzu.
+- Agent i Za koga: razgovor i delatnosti se smenjuju sami.
+- Sve je iza `prefers-reduced-motion` i `html.js`.
 
 ## Komponente
 
-`Header`, `Hero`, `Work` (+`Devices` maketa laptop/telefon), `Agent`, `Who`, `Process`, `Cert`, `Services`, `About`, `Faq`, `Contact`, `Footer`, `Avatar` (fotografija iz `public/img/zeljko.jpg` ili inicijali).
+`Header`, `Hero`, `Tools`, `Offer` (usluge i brojke), `Work`, `Process`, `Agent`, `Who`, `Cert`, `Services` (cene), `About` (fotografija iz `public/img/zeljko.jpg` ili inicijali), `Faq`, `Contact`, `Footer`; zajedničko: `SectionHead`, `Words`, `Mark`.

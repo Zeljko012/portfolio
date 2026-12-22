@@ -1,0 +1,28 @@
+---
+import Words from './Words.astro';
+interface Props { pill: string; title: string; lead?: string; id: string; icon?: string; dark?: boolean }
+const { pill, title, lead, id, icon = '', dark = false } = Astro.props;
+const icons: Record<string, string> = {
+  spark: '<path d="M8 1.8 9.6 6.4 14.2 8 9.6 9.6 8 14.2 6.4 9.6 1.8 8l4.6-1.6Z"/>',
+  ring: '<circle cx="8" cy="8" r="5.8"/>',
+  chat: '<path d="M2.5 8c0-2.9 2.3-4.8 5.5-4.8s5.5 1.9 5.5 4.8-2.3 4.8-5.5 4.8c-.7 0-1.4-.1-2-.3L3.2 13.8l.6-2.3C3 10.600 2.500 9.400 2.500 8Z"/>',
+  card: '<rect x="1.800" y="3.300" width="12.400" height="9.400" rx="1.800"/><path d="M1.800 6.500h12.400"/>',
+  user: '<circle cx="8" cy="5.300" r="2.700"/><path d="M2.800 13.800c.5-2.700 2.500-4.100 5.200-4.100s4.700 1.400 5.200 4.100"/>',
+  help: '<circle cx="8" cy="8" r="6"/><path d="M6.200 6.300c.1-1 .8-1.600 1.800-1.600s1.800.6 1.800 1.500c0 1.200-1.700 1.300-1.700 2.500M8 11.200v.1"/>',
+  grid: '<rect x="2" y="2" width="5" height="5" rx="1.300"/><rect x="9" y="2" width="5" height="5" rx="1.300"/><rect x="2" y="9" width="5" height="5" rx="1.300"/><rect x="9" y="9" width="5" height="5" rx="1.300"/>',
+};
+---
+<div class:list={['head', dark && 'dark']}>
+  <p class="pill" data-reveal>
+    {icons[icon] && <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.300" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={icons[icon]} />}
+    {pill}
+  </p>
+  <Words text={title} id={id} class="h2 mt-6" />
+  {lead && <p class="lead mx-auto mt-5 max-w-[32rem]" data-reveal style="--d:.15s">{lead}</p>}
+</div>
+<style>
+  .head { max-width: 46rem; margin-inline: auto; text-align: center; }
+  .dark { color: #fff; }
+  .dark .pill { background: rgb(255 255 255 / 0.03); border-color: rgb(255 255 255 / 0.12); }
+  .dark .lead { color: rgb(255 255 255 / 0.78); }
+</style>

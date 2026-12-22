@@ -1,92 +1,54 @@
 ---
 import type { Dict } from '../i18n/sr';
+import SectionHead from './SectionHead.astro';
+import Mark from './Mark.astro';
 interface Props { t: Dict }
 const { t } = Astro.props;
 const p = t.process;
-const total = String(p.steps.length).padStart(2, '0');
+const wires = ['M240 95 H330 Q370 95 370 135 V200 Q370 240 410 240', 'M660 95 H570 Q530 95 530 135 V200 Q530 240 490 240', 'M240 425 H330 Q370 425 370 385 V320 Q370 280 410 280', 'M660 425 H570 Q530 425 530 385 V320 Q530 280 490 280'];
 ---
-<section id="kako-radim" class="py-24 md:py-32" aria-labelledby="process-title">
-  <div class="wrap">
-    <h2 id="process-title" class="h2" data-reveal>{p.title}</h2>
-
-    <ol class="mt-14 space-y-20 md:mt-20 md:space-y-28">
-      {p.steps.map((s, i) => (
-        <li class="step grid items-center gap-8 md:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] md:gap-16">
-          <div class="frame" data-reveal aria-hidden="true">
-            {i === 0 && (
-              <div class="win">
-                <div class="win-bar"><i></i><i></i><i></i><span>{p.v1.app}</span></div>
-                <div class="p-5">
-                  <div class="flex items-center gap-3">
-                    <span class="av">SB</span>
-                    <span class="min-w-0 flex-1"><b class="block text-[0.92rem] font-semibold">{p.v1.from}</b><span class="block text-[0.8rem] text-mute">{p.v1.subject}</span></span>
-                    <span class="tnum text-[0.78rem] text-faint">{p.v1.time}</span>
-                  </div>
-                  <p class="mt-4 text-[0.95rem] leading-relaxed text-ink">{p.v1.text}</p>
-                </div>
-              </div>
-            )}
-            {i === 1 && (
-              <div class="win">
-                <div class="win-bar"><i></i><i></i><i></i><span>{p.v2.label}</span></div>
-                <div class="space-y-2.5 p-5">
-                  <p class="bub me">{p.v2.q}</p>
-                  <p class="bub bot">{p.v2.a}</p>
-                  <span class="btn btn-dark !mt-4 !h-9 !text-[0.85rem]">{p.v2.btn}</span>
-                </div>
-              </div>
-            )}
-            {i === 2 && (
-              <div class="hub">
-                <svg class="wires" viewBox="0 0 400 240" preserveAspectRatio="none"><path d="M200 120 70 45M200 120 330 45M200 120 70 195M200 120 330 195" fill="none" stroke="currentColor" stroke-width="1.2" stroke-dasharray="4 5" /></svg>
-                <span class="core">{p.v3.agent}</span>
-                {p.v3.tools.map((tl, k) => <span class:list={['tool', `t${k}`]}>{tl}</span>)}
-              </div>
-            )}
-            {i === 3 && (
-              <div class="win">
-                <div class="win-bar"><i></i><i></i><i></i><span>Viber</span></div>
-                <div class="space-y-2.5 p-5">
-                  <p class="bub bot"><b class="block text-[0.78rem] font-semibold text-mute">{p.v4.from}</b>{p.v4.q}</p>
-                  <p class="bub me">{p.v4.a}</p>
-                </div>
-              </div>
-            )}
-          </div>
-          <div data-reveal style="--d:.08s">
-            <p class="tnum text-[0.9rem] text-faint"><span class="text-ink">{String(i + 1).padStart(2, '0')}</span> / {total}</p>
-            <h3 class="mt-3 text-[clamp(1.6rem,2.8vw,2.2rem)] font-medium leading-[1.1] tracking-[-0.035em]">{s.name}</h3>
-            <p class="lead mt-4 max-w-[28rem]">{s.detail}</p>
-          </div>
-        </li>
-      ))}
-    </ol>
+<section id="kako-radim" class="px-2 md:px-4" aria-labelledby="process-title">
+  <div class="slab">
+    <SectionHead pill={p.pill} title={p.title} lead={p.lead} id="process-title" icon="ring" dark />
+    <div class="map" data-inview>
+      <svg class="wires" viewBox="0 0 900 520" aria-hidden="true">
+        {wires.map((d) => <path d={d} class="w0" />)}
+        {wires.map((d, i) => <path d={d} class="w1" pathLength="100" style={`animation-delay:${i * 0.700}s`} />)}
+      </svg>
+      <div class="hub"><Mark size={124} /></div>
+      <ol>
+        {p.steps.map((s, i) => (
+          <li class={`c${i}`} data-reveal style={`--d:${0.100 + i * 0.100}s`}>
+            <div><h3>{i + 1}. {s.name.replace(/\.$/, '')}</h3><p>{s.detail}</p></div>
+          </li>
+        ))}
+      </ol>
+    </div>
   </div>
 </section>
-
 <style>
-  .frame {
-    padding: 2rem 1.5rem; border-radius: 1.5rem; min-height: 17rem; display: grid; place-items: center;
-    background: var(--color-mist); border: 1px solid var(--color-line);
+  .slab { padding: 5.500rem 1.250rem 5rem; border-radius: 1.900rem 1.900rem 2.500rem 2.500rem; background: #1a1a1a; box-shadow: 0 60px 70px -60px rgb(26 26 26 / 0.45); }
+  .map { position: relative; max-width: 56.250rem; margin: 3.500rem auto 0; }
+  li > div { padding: 1.700rem 1.500rem; border-radius: 1.300rem; background: #303030; color: #f7f7f7; transition: transform 0.7s var(--ease-out-expo); }
+  li:hover > div { transform: rotate(0deg) translateY(-4px) !important; }
+  li h3 { font-size: 1.450rem; line-height: 1.250; letter-spacing: -0.04em; }
+  li p { margin-top: 0.700rem; line-height: 1.600; color: rgb(247 247 247 / 0.85); }
+  .c0 > div, .c3 > div { transform: rotate(4deg); } .c1 > div, .c2 > div { transform: rotate(-4deg); }
+  .wires { display: none; }
+  .hub { display: flex; justify-content: center; margin-bottom: 2.200rem; }
+  ol { display: grid; gap: 2.200rem; max-width: 21rem; margin-inline: auto; }
+  @media (min-width: 60rem) {
+    .slab { padding-block: 7rem 6.500rem; }
+    .map { height: 32.500rem; margin-top: 4rem; }
+    .wires { display: block; position: absolute; inset: 0; width: 100%; height: 100%; }
+    .hub { position: absolute; left: 50%; top: 50%; margin: 0; transform: translate(-50%, -50%); }
+    ol { display: block; max-width: none; }
+    li { position: absolute; width: 16rem; }
+    .c0 { left: 0; top: 0; } .c1 { right: 0; top: 0; } .c2 { left: 0; bottom: 0; } .c3 { right: 0; bottom: 0; }
   }
-  .step:nth-child(even) .frame { background: linear-gradient(165deg, #f3f2ff, #e2dffc); border-color: rgb(74 64 212 / 0.12); }
-  .win { width: min(100%, 26rem); border-radius: 1rem; background: #fff; box-shadow: 0 0 0 1px var(--color-line), 0 24px 40px -26px rgb(30 25 80 / 0.4); overflow: hidden; }
-  .win-bar { display: flex; align-items: center; gap: 0.35rem; padding: 0.6rem 0.8rem; border-bottom: 1px solid var(--color-line); background: #fafafb; font-size: 0.78rem; color: var(--color-mute); }
-  .win-bar i { width: 0.55rem; height: 0.55rem; border-radius: 50%; background: #dcdce2; }
-  .win-bar span { margin-left: 0.5rem; padding: 0.1rem 0.55rem; border-radius: 0.4rem; background: #efeff3; }
-  .av { display: grid; place-items: center; width: 2.2rem; height: 2.2rem; border-radius: 50%; background: var(--color-accent-soft); color: var(--color-accent); font-size: 0.76rem; font-weight: 600; flex: none; }
-  .bub { width: fit-content; max-width: 85%; padding: 0.6rem 0.85rem; border-radius: 1rem; font-size: 0.9rem; line-height: 1.4; }
-  .bub.me { margin-left: auto; background: var(--color-accent); color: #fff; border-bottom-right-radius: 0.3rem; }
-  .bub.bot { background: var(--color-mist); border-bottom-left-radius: 0.3rem; }
-
-  .hub { position: relative; width: min(100%, 26rem); aspect-ratio: 5 / 3; color: rgb(74 64 212 / 0.45); }
-  .wires { position: absolute; inset: 0; width: 100%; height: 100%; }
-  .core, .tool { position: absolute; transform: translate(-50%, -50%); white-space: nowrap; }
-  .core { left: 50%; top: 50%; padding: 0.7rem 1.1rem; border-radius: 0.9rem; background: var(--color-ink); color: #fff; font-weight: 500; font-size: 0.95rem; box-shadow: 0 16px 30px -14px rgb(14 14 18 / 0.55); }
-  .tool { padding: 0.5rem 0.85rem; border-radius: 0.7rem; background: #fff; color: var(--color-ink); font-size: 0.86rem; box-shadow: 0 0 0 1px var(--color-line), 0 10px 20px -14px rgb(30 25 80 / 0.4); }
-  .t0 { left: 17.5%; top: 18.75%; } .t1 { left: 82.5%; top: 18.75%; } .t2 { left: 17.5%; top: 81.25%; } .t3 { left: 82.5%; top: 81.25%; }
-  @media (prefers-reduced-motion: no-preference) {
-    .wires path { animation: flow 1.6s linear infinite; }
-  }
-  @keyframes flow { to { stroke-dashoffset: -18; } }
+  .wires path { fill: none; stroke-width: 1.500; }
+  .w0 { stroke: #3a3a3a; }
+  .w1 { stroke: #a07bff; stroke-linecap: round; stroke-dasharray: 9 200; stroke-dashoffset: 10; }
+  @media (prefers-reduced-motion: no-preference) { .map:global(.in) .w1 { animation: run 2.800s cubic-bezier(0.4, 0, 0.3, 1) infinite; } }
+  @keyframes run { from { stroke-dashoffset: 10; } to { stroke-dashoffset: -101; } }
 </style>

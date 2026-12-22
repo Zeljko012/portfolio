@@ -1,0 +1,11 @@
+---
+// Znak: oblačić razgovora sa kvačicom, na ljubičastoj pločici.
+interface Props { size?: number }
+const { size = 36 } = Astro.props;
+---
+<span class="mark" style={`width:${size}px;height:${size}px;border-radius:${size * 0.24}px`} aria-hidden="true">
+  <svg viewBox="0 0 36 36" width="100%" height="100%"><path d="M18 8c-6.400 0-11 3.900-11 9.200 0 2.700 1.200 5 3.200 6.700L9 29l5.500-2.100c1.100.3 2.300.4 3.500.4 6.400 0 11-4.600 11-10.100S24.400 8 18 8Z" fill="#fff"/><path d="m13.200 17.800 3.400 3.300 6.500-6.800" fill="none" stroke="#6a2ff0" stroke-width="2.700" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</span>
+<style>
+  .mark { display: inline-block; flex: none; background: linear-gradient(180deg, #5a1fe0, #a883ff); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.25); }
+</style>

@@ -7,6 +7,7 @@ import shLumora from '../assets/img/showcase/lumora.jpg';
 import shPetzy from '../assets/img/showcase/petzy.jpg';
 import shFarm from '../assets/img/showcase/farmflow.jpg';
 import shAdmin from '../assets/img/showcase/admin.jpg';
+import Words from './Words.astro';
 interface Props { t: Dict }
 const { t } = Astro.props;
 const w = t.work;
@@ -21,7 +22,10 @@ const cards = [
 const arrow = '<svg width="14" height="10" viewBox="0 0 16 12" aria-hidden="true"><path d="M1 6h13M9.5 1.5 14 6l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 ---
 <section id="radovi" class="pb-24 md:pb-32" aria-labelledby="work-title">
-  <h2 id="work-title" class="sr-only">{w.title}</h2>
+  <div class="wrap mb-12 grid items-end gap-6 md:grid-cols-[1.600fr_1fr]">
+    <div><p class="pill" data-reveal>{w.pill}</p><Words text={w.title} id="work-title" class="h2 mt-6 max-w-[13ch]" /></div>
+    <p class="lead max-w-[22rem] md:justify-self-end" data-reveal>{w.lead}</p>
+  </div>
 
   <div class="marquee" data-marquee>
     <ul class="track">
@@ -50,11 +54,11 @@ const arrow = '<svg width="14" height="10" viewBox="0 0 16 12" aria-hidden="true
   </div>
 
   <!-- Detalji projekata -->
-  <div class="wrap mt-24 grid gap-6 md:mt-32 lg:grid-cols-3">
+  <div class="wrap mt-10 grid gap-5 lg:grid-cols-3 lg:gap-6">
     {[w.juta, w.lumora].map((p, i) => (
       <article class="case card" data-reveal style={`--d:${i * 0.08}s`}>
         <p class="text-[0.9rem] text-faint">{p.kind}</p>
-        <h3 class="mt-1 text-[1.6rem] font-medium tracking-[-0.03em]">{p.name}</h3>
+        <h3 class="mt-1 text-[1.6rem] tracking-[-0.045em]">{p.name}</h3>
         <dl class="mt-6 space-y-5">
           <div>
             <dt class="label">{w.problem}</dt>
@@ -72,7 +76,7 @@ const arrow = '<svg width="14" height="10" viewBox="0 0 16 12" aria-hidden="true
               <dd class="mt-3 grid grid-cols-2 gap-3">
                 {p.result.map((r) => (
                   <div class="rounded-xl bg-mist px-4 py-3">
-                    <span class="tnum block text-[1.9rem] font-medium leading-none tracking-[-0.04em]">{r.value}</span>
+                    <span class="tnum block text-[1.9rem] leading-none tracking-[-0.055em]">{r.value}</span>
                     <span class="mt-1.5 block text-[0.86rem] leading-snug text-mute">{r.label}</span>
                   </div>
                 ))}
@@ -85,7 +89,7 @@ const arrow = '<svg width="14" height="10" viewBox="0 0 16 12" aria-hidden="true
 
     <article id="admin" class="case card" data-reveal style="--d:.16s">
       <p class="text-[0.9rem] text-faint">{w.admin.kind}</p>
-      <h3 class="mt-1 text-[1.6rem] font-medium tracking-[-0.03em]">{w.admin.name}</h3>
+      <h3 class="mt-1 text-[1.6rem] tracking-[-0.045em]">{w.admin.name}</h3>
       <p class="mt-6 text-mute">{w.admin.lead}</p>
       <ol class="flow mt-6">
         {w.admin.flow.map((f) => <li>{f}</li>)}
@@ -104,7 +108,7 @@ const arrow = '<svg width="14" height="10" viewBox="0 0 16 12" aria-hidden="true
   .track > .slide { margin-right: 1rem; }
   /* Dušanove mere: na računaru visoka kartica (468×763 na 1440), na telefonu niska i široka */
   .slide {
-    position: relative; flex: none; width: 72vw; aspect-ratio: 4 / 3; border-radius: 0.75rem; overflow: hidden;
+    position: relative; flex: none; width: 72vw; aspect-ratio: 4 / 3; border-radius: 1.500rem; overflow: hidden;
     background: var(--color-mist); isolation: isolate;
   }
   @media (min-width: 768px) {
@@ -151,7 +155,7 @@ const arrow = '<svg width="14" height="10" viewBox="0 0 16 12" aria-hidden="true
     .pause { display: none; }
   }
 
-  .case { padding: 1.75rem; }
+  .case { padding: 2rem; }
   .label { font-size: 0.85rem; font-weight: 500; color: var(--color-ink); }
   .li { position: relative; padding-left: 1rem; }
   .li::before { content: ""; position: absolute; left: 0; top: 0.68em; width: 0.4rem; height: 1px; background: var(--color-faint); }

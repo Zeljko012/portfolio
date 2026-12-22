@@ -1,36 +1,43 @@
 ---
 import type { Dict } from '../i18n/sr';
+import SectionHead from './SectionHead.astro';
 interface Props { t: Dict }
 const { t } = Astro.props;
 const s = t.services;
-const check = '<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.3 2.8 2.8 6.2-6.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const check = '<svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="m3.500 9.500 3.500 3.300 7.500-8" fill="none" stroke="currentColor" stroke-width="1.600" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 ---
-<section id="usluge" class="bg-surface py-24 md:py-32" aria-labelledby="services-title">
+<section id="cene" class="sec" aria-labelledby="services-title">
   <div class="wrap">
-    <h2 id="services-title" class="h2" data-reveal>{s.title}<span class="soft">{s.titleSoft}</span></h2>
-
-    <div class="mt-12 grid gap-5 md:mt-16 lg:grid-cols-3">
+    <SectionHead pill={s.pill} title={s.title} lead={s.lead} id="services-title" icon="card" />
+    <div class="mt-14 grid gap-5 lg:grid-cols-3">
       {s.items.map((it, i) => (
-        <article class:list={['plan', i === 0 && 'feat']} data-reveal style={`--d:${i * 0.07}s`}>
-          <h3 class="text-[1.2rem] font-medium tracking-[-0.02em]">{it.name}</h3>
-          <p class="mt-1.5 min-h-[3em] text-[0.95rem] text-mute">{it.detail}</p>
-          <p class="mt-7 text-[2.1rem] font-medium leading-none tracking-[-0.045em]">{s.price}</p>
-          <p class="mt-2 text-[0.88rem] text-mute">{s.priceNote}</p>
-          <ul class="mt-7 space-y-2.5 border-t border-line pt-6">
-            {it.list.map((l) => (<li class="flex items-start gap-2.5 text-[0.95rem]"><span class="ck"><Fragment set:html={check} /></span>{l}</li>))}
-          </ul>
-          <a href="#kontakt" class:list={['btn mt-8 w-full', i === 0 ? 'btn-dark' : 'btn-line']}>{s.cta}</a>
+        <article class:list={['plan', i === 0 && 'dark']} data-reveal style={`--d:${i * 0.08}s`}>
+          <div class="top">
+            <div class="box">
+              <h3 class="text-[1.250rem] tracking-[-0.03em]">{it.name}</h3>
+              <p class="mt-7 text-[2.600rem] leading-none tracking-[-0.06em]">{s.price}</p>
+              <p class="note mt-2 text-[0.900rem]">{s.priceNote}</p>
+            </div>
+            <p class="px-3 py-5 lg:min-h-[6.200rem]">{it.detail}</p>
+            <a href="#kontakt" class:list={['btn w-full', i === 0 ? 'btn-line' : 'btn-accent']}>{s.cta}</a>
+          </div>
+          <ul>{it.list.map((l) => (<li><Fragment set:html={check} />{l}</li>))}</ul>
         </article>
       ))}
     </div>
-    <p class="mt-8 text-center text-[0.95rem] text-mute" data-reveal>{s.foot}</p>
+    <p class="mt-9 text-center text-mute" data-reveal>{s.foot}</p>
   </div>
 </section>
-
 <style>
-  .plan { display: flex; flex-direction: column; padding: 1.75rem; border-radius: 1.25rem; border: 1px solid var(--color-line); background: var(--color-bg); }
-  .plan .btn { margin-top: auto; }
-  .plan ul { margin-bottom: 2rem; }
-  .feat { background: radial-gradient(80% 60% at 50% 0%, #fff, transparent 70%), linear-gradient(170deg, #f4f3ff, #e6e3fd); border-color: rgb(74 64 212 / 0.16); }
-  .ck { display: grid; place-items: center; flex: none; width: 1.3rem; height: 1.3rem; margin-top: 0.1rem; border-radius: 50%; background: var(--color-accent-soft); color: var(--color-accent); }
+  .plan { border-radius: 2rem; background: #fff; }
+  .top { padding: 1rem; border-radius: 2rem; background: #fff; box-shadow: 0 16px 24px -20px rgb(26 26 26 / 0.28); }
+  .box { padding: 1.500rem; border-radius: 1.250rem; background: #f7f7f7; }
+  .note { color: var(--color-mute); }
+  .plan ul { display: grid; gap: 1.050rem; padding: 1.900rem 1.900rem 2.400rem; }
+  .plan li { display: flex; gap: 0.700rem; align-items: flex-start; }
+  .plan li :global(svg) { flex: none; margin-top: 0.200rem; color: var(--color-accent); }
+  .dark, .dark .top { background: #1a1a1a; color: #fff; }
+  .dark .top { box-shadow: inset 0 0 0 2px rgb(255 255 255 / 0.9); }
+  .dark .box { background: transparent; } .dark .note { color: rgb(255 255 255 / 0.72); }
+  .dark li :global(svg) { color: #a98bff; }
 </style>

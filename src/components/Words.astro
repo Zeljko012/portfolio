@@ -1,0 +1,10 @@
+---
+// Naslov sa animacijom reč po reč. *reči* između zvezdica su serif kurziv.
+interface Props { text: string; as?: 'h1' | 'h2'; id?: string; class?: string }
+const { text, as: Tag = 'h2', id, class: cls = 'h2' } = Astro.props;
+let n = 0;
+const parts = text.split('*').map((p, k) => ({ em: k % 2 === 1, words: p.trim().split(/\s+/).filter(Boolean).map((w) => ({ w, i: n++ })) })).filter((p) => p.words.length);
+---
+<Tag id={id} class={cls} data-words>{parts.map((p, k) => (<>{k > 0 && ' '}{p.em
+  ? <em>{p.words.map((x, j) => (<>{j > 0 && ' '}<span class="w" style={`--i:${x.i}`}>{x.w}</span></>))}</em>
+  : p.words.map((x, j) => (<>{j > 0 && ' '}<span class="w" style={`--i:${x.i}`}>{x.w}</span></>))}</>))}</Tag>
